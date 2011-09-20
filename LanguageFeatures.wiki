@@ -14,11 +14,16 @@
   * [LanguageFeatures#Default_Parameters Default Parameters]
   * [LanguageFeatures#Rest_Parameters Rest Parameters]
   * [LanguageFeatures#Spread_Operator Spread Operator]
-  * [LanguageFeatures#Object_Initialiser_Shorthand Object Initialiser Shorthand] - _Strawman_
+  * [LanguageFeatures#Object_Initialiser_Shorthand Object Initialiser Shorthand]
+  * [LanguageFeatures#Property_Method_Assignment Property Method Assignment]
+
+Property Method Assignment
 
 These features are [http://wiki.ecmascript.org/doku.php?id=harmony:proposals proposals] for ECMAScript Harmony unless otherwise noted.
 
 == Classes ==
+
+*Warning*: Our current class implementation has diverged from what was approved for ES6. Watch [http://code.google.com/p/traceur-compiler/issues/detail?id=28 this bug] for changes to the Traceur implementation of classes.
 
 [http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our implementation is inspired by Allen Wirfs-Brock's [http://wiki.ecmascript.org/doku.php?id=strawman:obj_initialiser_class_abstraction class initializers proposal]. Here's an example:
 {{{
@@ -129,6 +134,8 @@ module ProfileView {
 }}}
 
 == Iterators and For Each ==
+
+*Warning*: This has diverged from the ES6 proposal. Follow [http://code.google.com/p/traceur-compiler/issues/detail?id=38 this bug] for updates.
 
 [http://en.wikipedia.org/wiki/Iterator Iterators] are objects that can traverse a container. It's a useful way to make a class work inside a for each loop. The interface is similar to the [http://wiki.ecmascript.org/doku.php?id=harmony:iterators iterators] proposal. Iterating with a for each loop looks like:
 {{{
@@ -308,7 +315,7 @@ var d = [0, ...a, ...b, 5, ...c];
 
 == Object Initialiser Shorthand ==
 
-This [http://wiki.ecmascript.org/doku.php?id=strawman:object_initialiser_shorthand strawman] allows you to skip repeating yourself when the property name and property value are the same in an object literal.
+This [http://wiki.ecmascript.org/doku.php?id=strawman:object_initialiser_shorthand proposal] allows you to skip repeating yourself when the property name and property value are the same in an object literal.
 
 {{{
 function getPoint() {
@@ -318,3 +325,20 @@ function getPoint() {
   return {x, y};
 }
 }}}
+
+
+== Property Method Assignment ==
+
+Did you ever end up staring at code looking like this wondering where the syntax error was?
+
+{{{
+
+var object = {
+  value: 42,
+  toString() {
+    return this.value;
+  }
+};
+}}}
+
+This [http://wiki.ecmascript.org/doku.php?id=harmony:concise_object_literal_extensions#methods proposal] makes this a valid way to define methods on objects. The methods are non enumerable so that they behave like the methods on the built in objects.
