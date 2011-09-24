@@ -28,12 +28,12 @@ These features are [http://wiki.ecmascript.org/doku.php?id=harmony:proposals pro
 [http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our implementation is inspired by Allen Wirfs-Brock's [http://wiki.ecmascript.org/doku.php?id=strawman:obj_initialiser_class_abstraction class initializers proposal]. Here's an example:
 {{{
 class Monster : Character {
-  new(x, y, name) {
+  constructor(x, y, name) {
     super(x, y);
     this.name = name;
   }
 
-  function attack(character) {
+  attack(character) {
     class.totalAttacks++;
     super.attack(character);
   }
@@ -47,14 +47,14 @@ class Monster : Character {
     this.health_ = value;
   }
 
-  class var totalAttacks = 0;
+  static totalAttacks = 0;
 }
 }}}
 
 Here's an example of subclassing an HTML button:
 {{{
 class CustomButton : HTMLButtonElement {
-  new() {
+  constructor() {
     this.value = 'Custom Button';
   }
   // ... other methods ...
@@ -75,16 +75,16 @@ trait ComparableTrait {
   requires lessThan;
   requires equals;
 
-  function lessThanOrEquals(other) {
+  lessThanOrEquals(other) {
     return this.lessThan(other) || this.equals(other);
   }
-  function greaterThan(other) {
+  greaterThan(other) {
     return other.lessThan(this);
   }
-  function greaterThanOrEquals(other) {
+  greaterThanOrEquals(other) {
     return other.lessThan(this) || this.equals(other);
   }
-  function notEquals(other) {
+  notEquals(other) {
     return !(this.equals(other));
   }
 }
@@ -92,15 +92,15 @@ trait ComparableTrait {
 class Interval {
   mixin ComparableTrait;
 
-  new(min, max) {
+  constructor(min, max) {
     this.start = min;
     this.end = max;
     this.size = max - min - 1;
   }
-  function lessThan(ival) {
+  lessThan(ival) {
     return this.end <= ival.start;
   }
-  function equals(ival) {
+  equals(ival) {
     return this.start == ival.start && this.end == ival.end;
   }
 }
