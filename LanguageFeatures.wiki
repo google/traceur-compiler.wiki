@@ -27,7 +27,7 @@ These features are [http://wiki.ecmascript.org/doku.php?id=harmony:proposals pro
 
 [http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our goal is to implement the [http://wiki.ecmascript.org/doku.php?id=harmony:classes harmony proposal]. Here's an example:
 {{{
-class Monster : Character {
+class Monster extends Character {
   constructor(x, y, name) {
     super(x, y);
     this.name = name;
@@ -53,7 +53,7 @@ class Monster : Character {
 
 Here's an example of subclassing an HTML button:
 {{{
-class CustomButton : HTMLButtonElement {
+class CustomButton extends HTMLButtonElement {
   constructor() {
     this.value = 'Custom Button';
   }
