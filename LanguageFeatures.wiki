@@ -6,7 +6,7 @@
   * [LanguageFeatures#Classes Classes] - _Strawman_
   * [LanguageFeatures#Traits Traits] - _Strawman_
   * [LanguageFeatures#Modules Modules] (in progress)
-  * [LanguageFeatures#Iterators_and_For_Each Iterators and For Each]
+  * [LanguageFeatures#Iterators_and_For_Of_Loops Iterators and For Of Loops]
   * [LanguageFeatures#Generators Generators]
   * [LanguageFeatures#Deferred_Functions Deferred Functions] - _Strawman_
   * [LanguageFeatures#Block_Scoped_Bindings Block Scoped Bindings]
@@ -133,18 +133,14 @@ module ProfileView {
 }
 }}}
 
-== Iterators and For Each ==
+== Iterators and For Of Loops ==
 
-*Warning*: This has diverged from the ES6 proposal. Follow [http://code.google.com/p/traceur-compiler/issues/detail?id=38 this bug] for updates.
-
-[http://en.wikipedia.org/wiki/Iterator Iterators] are objects that can traverse a container. It's a useful way to make a class work inside a for each loop. The interface is similar to the [http://wiki.ecmascript.org/doku.php?id=harmony:iterators iterators] proposal. Iterating with a for each loop looks like:
+[http://en.wikipedia.org/wiki/Iterator Iterators] are objects that can traverse a container. It's a useful way to make a class work inside a for of loop. The interface is similar to the [http://wiki.ecmascript.org/doku.php?id=harmony:iterators iterators] proposal. Iterating with a for of loop looks like:
 {{{
-for (let element : [1, 2, 3]) {
+for (let element of [1, 2, 3]) {
   console.log(element);
 }
 }}}
-
-Note: The for-colon loop syntax is not yet agreed upon by TC39.
 
 You can also create your own iterable objects. Normally this is done via the `yield` keyword (discussed below in [LanguageFeatures#Generators Generators]) but it could be done explicitly by returning an object that has `__iterator__`:
 {{{
@@ -199,7 +195,7 @@ function make(array) {
 let tree = make([[['a'], 'b', ['c']], 'd', [['e'], 'f', ['g']]]);
 
 // Iterate over it
-for (let node : inorder(tree)) {
+for (let node of inorder(tree)) {
   console.log(node); // a, b, c, d, ...
 }
 }}}
@@ -235,10 +231,10 @@ alert(tmp); // error: 'tmp' is not defined.
 It's also useful for capturing variables in a loop:
 {{{
 let funcs = [];
-for (let i : [4,5,6]) {
+for (let i of [4,5,6]) {
   funcs.push(function() { return i; });
 }
-for (var func : funcs) {
+for (var func of funcs) {
   console.log(func()); // 4, 5, 6
 }
 }}}
@@ -252,8 +248,8 @@ alert(a + b + c); // hello, world
 }}}
 It can also destructure objects:
 {{{
-var pt = { x: 123, y: 444 };
-var rect = { topLeft: { x: 1, y: 2 }, bottomRight: {x: 3, y: 4} };
+var pt = {x: 123, y: 444};
+var rect = {topLeft: {x: 1, y: 2}, bottomRight: {x: 3, y: 4}};
 // ... other code ...
 var {x, y} = pt; // unpack the point
 var {topLeft: {x: x1, y: y1}, bottomRight: {x: x2, y: y2}} = rect;
