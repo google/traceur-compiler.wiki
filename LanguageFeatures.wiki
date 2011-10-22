@@ -168,7 +168,7 @@ function iterateElements(array) {
 
 == Generators ==
 
-[http://wiki.ecmascript.org/doku.php?id=harmony:generators Generators] make it easy to create iterators. Instead of tracking state yourself and implementing `__iterator__`, you just use `yield` (or `yield for` to yield each element in a list):
+[http://wiki.ecmascript.org/doku.php?id=harmony:generators Generators] make it easy to create iterators. Instead of tracking state yourself and implementing `__iterator__`, you just use `yield` (or `yield*` to yield each element in an iterator):
 
 {{{
 // A binary tree class.
@@ -178,11 +178,11 @@ function Tree(left, label, right) {
   this.right = right;
 }
 // A recursive generator that iterates the Tree labels in-order.
-function inorder(t) {
+function* inorder(t) {
   if (t) {
-    yield for inorder(t.left);
+    yield* inorder(t.left);
     yield t.label;
-    yield for inorder(t.right);
+    yield* inorder(t.right);
   }
 }
 
@@ -199,6 +199,8 @@ for (let node of inorder(tree)) {
   console.log(node); // a, b, c, d, ...
 }
 }}}
+
+A generator function needs to be anotated as `function*` instead of just `function`.
 
 == Deferred Functions ==
 
