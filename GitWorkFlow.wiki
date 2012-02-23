@@ -2,11 +2,7 @@
 
 = Git Work Flow =
 
-First check out the code using `git svn`.
-
-{{{
-git svn clone -s https://traceur-compiler.googlecode.com/svn traceur
-}}}
+First check out the code as described at http://code.google.com/p/traceur-compiler/source/checkout.
 
 We use Depot Tools from the Chromium project to simplify code reviews. Install it and make sure you have it in your path. Please follow the instructions at: http://dev.chromium.org/developers/how-tos/install-depot-tools
 
@@ -47,7 +43,7 @@ Once you are done making changes based on the review you just `git cl upload` ag
 Once the reviewer has LGTM'd the patch and if you are a committer then you can commit your changes using
 
 {{{
-git cl dcommit
+git cl push
 }}}
 
 This will update the code review site as well as commit the code.
