@@ -75,13 +75,7 @@ The code for this is almost identical to parseFunctionExpression_ with the excep
 
 = Add the ParseTreeType =
 
-In the code above we create a new instance of a `PropertyMethodAssignment` tree. The AST is built of “typed” parse tree nodes. Each of these are have a type and are defined in `ParseTreeType.js` and `ParseTrees.js`. These are mostly boiler plate but for completeness sake I’ll include the code snippets here.
-
-`ParseTreeType.js`
-
-{{{
-PROPERTY_METHOD_ASSIGNMENT: 'PROPERTY_METHOD_ASSIGNMENT',
-}}}
+In the code above we create a new instance of a `PropertyMethodAssignment` tree. The AST is built of “typed” parse tree nodes. Each of these have a type created by converting a ParseTrees property name from camelCase to ALL_CAPITALS_UNDERSCORED. The property names are defined in `ParseTrees.js`. For this example we add:
 
 `ParseTrees.js`
 
@@ -95,13 +89,12 @@ PROPERTY_METHOD_ASSIGNMENT: 'PROPERTY_METHOD_ASSIGNMENT',
  * @extends {ParseTree}
  */
 PropertyMethodAssignment: create(
-    ParseTreeType.PROPERTY_METHOD_ASSIGNMENT,
     'name',
     'formalParameterList',
     'functionBody'),
 }}}
 
-We also have a test for the parse tree classes which really does nothing useful at the moment so I’m not including it here but please look at the commit to see it.
+Adding this property will add a new type, ParseTreeType.PROPERTY_METHOD_ASSIGNMENT.
 
 = Parse Tree Visitors =
 
