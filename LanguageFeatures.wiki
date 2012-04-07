@@ -23,22 +23,20 @@ These features are [http://wiki.ecmascript.org/doku.php?id=harmony:proposals pro
 
 == Classes ==
 
-*Warning*: Our current class implementation has diverged from what was approved for ES6. Watch [http://code.google.com/p/traceur-compiler/issues/detail?id=28 this bug] for changes to the Traceur implementation of classes.
+This in an implementation of the maximally minimal classes which is a base to build features on. In earlier versions of Traceur we had more feature rich classes but in the spirit of Harmony we have scaled back and are now only supporting the minimal class proposal.
 
-[http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our goal is to implement the [http://wiki.ecmascript.org/doku.php?id=harmony:classes harmony proposal]. Here's an example:
+[http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our goal is to implement the [http://wiki.ecmascript.org/doku.php?id=strawman:maximally_minimal_classes harmony strawman]. Here's an example:
 {{{
 class Monster extends Character {
   constructor(x, y, name) {
     super(x, y);
     this.name = name;
+    this.health_ = 100;
   }
 
   attack(character) {
-    class.totalAttacks++;
     super.attack(character);
   }
-
-  var health_ = 100;
 
   get isAlive() { return this.health > 0; }
   get health() { return this.health_; }
@@ -46,8 +44,6 @@ class Monster extends Character {
     if (value < 0) throw new Error('Health must be non-negative.');
     this.health_ = value;
   }
-
-  static totalAttacks = 0;
 }
 }}}
 
@@ -63,53 +59,12 @@ var button = new CustomButton();
 document.body.appendChild(button);
 }}}
 
+*Warning* This is currently not supported.
+
 == Traits ==
 
-Sometimes you want to create a reusable chunk of code that you can use in your classes. Traits make it easy to group methods together as a unit, and mix this unit into one or more classes, merging the features of the trait into the class. Traits are similar to multiple inheritance and mixins from other languages, but they're more robust because name clashes must be resolved explicitly by composers.
+Traits have been removed to pave way for a class proposal everyone can agree upon.
 
-Our implementation is inspired by http://traitsjs.org/ and  [http://wiki.ecmascript.org/doku.php?id=strawman:classes_with_trait_composition classes with trait composition].
-
-The syntax is still evolving but right now it looks like this:
-{{{
-trait ComparableTrait {
-  requires lessThan;
-  requires equals;
-
-  lessThanOrEquals(other) {
-    return this.lessThan(other) || this.equals(other);
-  }
-  greaterThan(other) {
-    return other.lessThan(this);
-  }
-  greaterThanOrEquals(other) {
-    return other.lessThan(this) || this.equals(other);
-  }
-  notEquals(other) {
-    return !(this.equals(other));
-  }
-}
-
-class Interval {
-  mixin ComparableTrait;
-
-  constructor(min, max) {
-    this.start = min;
-    this.end = max;
-    this.size = max - min - 1;
-  }
-  lessThan(ival) {
-    return this.end <= ival.start;
-  }
-  equals(ival) {
-    return this.start == ival.start && this.end == ival.end;
-  }
-}
-
-var i1 = new Interval(0, 5);
-var i2 = new Interval(7, 12);
-alert(i1 + ' == ' + i2 + ': ' + i1.notEquals(i2)); // true
-alert(i1 + ' < ' + i2 + ': ' + i1.greaterThan(i2)); // false
-}}}
 
 == Modules ==
 
