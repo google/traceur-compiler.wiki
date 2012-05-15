@@ -49,7 +49,7 @@ These steps are not fully independent. Your parser will for example output trees
 
 = Add parsing support =
 
-In [http://code.google.com/p/traceur-compiler/source/browse/trunk/src/syntax/Parser.js?r=312 Parser.js] find the method `parsePropertyNameAssignment_`. To detect if we are going to parse a method assignment we peek ahead to see if the token following the current token is an `OPEN_PAREN`. If so we call `parsePropertyMethodAssignment_`, a method we are about to write.
+In [http://code.google.com/p/traceur-compiler/source/browse/src/syntax/Parser.js Parser.js] find the method `parsePropertyNameAssignment_`. To detect if we are going to parse a method assignment we peek ahead to see if the token following the current token is an `OPEN_PAREN`. If so we call `parsePropertyMethodAssignment_`, a method we are about to write.
 
 {{{
 /**
