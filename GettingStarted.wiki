@@ -1,6 +1,6 @@
 #summary How to try out Traceur
 
-Traceur is a compiler that takes Javascript including some new enhancements like classes and generators, and compiles it down to regular Javascript that runs in your browser. Traceur itself is written in Javascript, which means you can host the compiler directly in your pages and compile Traceur code on the fly.
+Traceur is a compiler that takes ECMAScript Edition 6 (including classes, generators, destructuring and much more)  and compiles it down to regular Javascript (ECMAScript Edition 5) that runs in your browser. Traceur itself is written in ES6, compiled to ES5, which means you can host the compiler directly in your pages and compile Traceur code on the fly.
 
 = Hello, World! =
 
@@ -72,9 +72,11 @@ The `traceur.js` script is the main entrypoint for the Traceur-to-Javascript com
 <html> 
   <head>
     ...
-    <script src="http://traceur-compiler.googlecode.com/svn/branches/v0.10/src/traceur.js"
+    <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js"
         type="text/javascript"></script> 
-    <script src="http://traceur-compiler.googlecode.com/svn/branches/v0.10/src/bootstrap.js"
+    <script src="https://traceur-compiler.googlecode.com/git/src/WebPageProject.js"
+        type="text/javascript"></script>
+    <script src="https://traceur-compiler.googlecode.com/git/src/bootstrap.js"
         type="text/javascript"></script> 
   </head>
   ...
@@ -87,6 +89,6 @@ Now refresh the page and you should see a greeting.
 
 = Using It On Your Own Pages =
 
-The example here is pointing directly to `traceur.js` and `bootstrap.js` on the code repo here. That works, but you may want to pull those down and host them yourself. A single-file minified version is forthcoming.
+The example here is pointing directly to `traceur.js`, `WebPageProject.js` and `bootstrap.js` on the code repo here. That works, but you may want to pull those down and host them yourself. A single-file minified version is forthcoming.
 
 If you run into any problems, please [http://groups.google.com/group/traceur-compiler-discuss let us know].
