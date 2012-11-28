@@ -14,6 +14,13 @@ You'll know it's working when computer gets nice and warm and you see a bunch of
 
 To see if everything works, try running the tests...
 
+= Build =
+Traceur is self-hosted: the compiler is written in ES.next and built by compiling this code down to standard ES. To build:
+{{{
+$ make build
+}}}
+The build requires node.js and npm install commmander.
+
 = Running the Tests =
 
 Traceur has three kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of Traceur code. The tests compile and run them, and validate that they do what they're supposed to. Finally, the *baseline tests* push a big pile of Javascript through Traceur (currently the Closure libraries) and validate that nothing gets broken in the process.
