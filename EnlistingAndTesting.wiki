@@ -19,7 +19,7 @@ Traceur is self-hosted: the compiler is written in ES.next and built by compilin
 {{{
 $ make build
 }}}
-The build requires node.js and npm install commmander.
+The build requires node.js and npm install commmander. The ES.next module system creates most of the dependencies when you add an export statement to traceur.js.  The other dependencies are in dep.mk.
 
 = Running the Tests =
 
