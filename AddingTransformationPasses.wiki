@@ -45,7 +45,7 @@ There are a couple of different things that needs to be done to add support for 
   # No op transformer
   # Your transformer
 
-These steps are not fully independent. Your parser will for example output trees of the new parse tree type that you added.
+These steps are not fully independent of course. Your parser will, for example, output trees of the new parse tree type that you added.
 
 = Add parsing support =
 
@@ -185,7 +185,8 @@ transformPropertyMethodAssignment: function(tree) {
 
 The code for this includes an optimization. If none of the subtrees needed to be transformed by the current transformation pass we just pass on the original tree. This reduces GC churn since in most cases the trees are not transformed.
 
-At this point you should be able to bring up [http://traceur-compiler.googlecode.com/svn/trunk/demo/repl.html?r=312 repl.html] and enter some object literals with methods in them. The generated code should now roundtrip but of course you will get evaluation errors because ES5 does not support this feature.
+To include your new code in traceur, (import and) export your new transformer in traceur.js. At this point you should be able to build and
+ bring up [http://traceur-compiler.googlecode.com/svn/trunk/demo/repl.html?r=312 repl.html] and enter some object literals with methods in them. The generated code should now roundtrip but of course you will get evaluation errors because ES5 does not support this feature.
 
 7.  The method assignment transformer
 
