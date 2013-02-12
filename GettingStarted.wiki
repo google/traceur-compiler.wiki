@@ -87,6 +87,6 @@ Now refresh the page and you should see a greeting.
 
 = Using It On Your Own Pages =
 
-The example here is pointing directly to `traceur.js`, `WebPageProject.js` and `bootstrap.js` on the code repo here. That works, but you may want to pull those down and host them yourself. A single-file minified version is forthcoming.
+The example here is pointing directly to `traceur.js` and `bootstrap.js` on the code repo here. That works, but you may want to pull those down and host them yourself.
 
 If you run into any problems, please [http://groups.google.com/group/traceur-compiler-discuss let us know].
