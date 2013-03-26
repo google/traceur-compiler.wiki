@@ -3,8 +3,7 @@
 
 = Language Features =
 
-  * [LanguageFeatures#Classes Classes] - _Strawman_
-  * [LanguageFeatures#Traits Traits] - _Strawman_
+  * [LanguageFeatures#Classes Classes]
   * [LanguageFeatures#Modules Modules] (in progress)
   * [LanguageFeatures#Iterators_and_For_Of_Loops Iterators and For Of Loops]
   * [LanguageFeatures#Generators Generators]
@@ -23,9 +22,10 @@ These features are [http://wiki.ecmascript.org/doku.php?id=harmony:proposals pro
 
 == Classes ==
 
-This in an implementation of the maximally minimal classes which is a base to build features on. In earlier versions of Traceur we had more feature rich classes but in the spirit of Harmony we have scaled back and are now only supporting the minimal class proposal.
+This implements class syntax and semantics as described in the ES6 draft spec. In earlier versions of Traceur we had more feature rich classes but in the spirit of Harmony we have scaled back and are now only supporting the minimal class proposal.
 
-[http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Our goal is to implement the [http://wiki.ecmascript.org/doku.php?id=strawman:maximally_minimal_classes harmony strawman]. Here's an example:
+[http://en.wikipedia.org/wiki/Class_(computer_programming) Classes] are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Here's an example:
+
 {{{
 class Monster extends Character {
   constructor(x, y, name) {
@@ -60,11 +60,6 @@ document.body.appendChild(button);
 }}}
 
 *Warning* This is currently not supported.
-
-== Traits ==
-
-Traits have been removed to pave way for a class proposal everyone can agree upon.
-
 
 == Modules ==
 
