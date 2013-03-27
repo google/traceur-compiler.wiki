@@ -1,13 +1,10 @@
-#summary Tutorial about how to add transformation passes
-#labels Phase-Implementation
-
 The code for this article was submitted as [http://code.google.com/p/traceur-compiler/source/detail?r=87ea1a9d3182a163c28a98e80eb6cb059d3452cb revision 312]. It is very likely that these instructions will get out of sync.
 
-= Introduction =
+## Introduction
 
 The goal of this article is to walk you through how to add a new feature to Traceur Compiler. For the sake of simplicity we pick a simple feature. We are going to implement the object literal method shorthand. Its Harmony proposal allows you to do:
 
-{{{
+```js
 var object = {
   prop: 42,
   // No need for function
@@ -15,11 +12,11 @@ var object = {
     return this.prop;
   }
 };
-}}}
+```
 
 We are going to desugar this to the following:
 
-{{{
+```js
 var object = traceur.runtime.markMethods({
   prop: 42,
   // No need for function
@@ -27,31 +24,31 @@ var object = traceur.runtime.markMethods({
     return this.prop;
   }
 }, ['method']);
-}}}
+```
 
 where `markMethods` is going to set the enumerable bit to false.
 
 To try this just copy paste the code into our [http://traceur-compiler.googlecode.com/svn/trunk/demo/repl.html?r=312 repl] demo.
 
-= Overview =
+## Overview
 
 There are a couple of different things that needs to be done to add support for new features.
 
-  # Add parsing support
-  # Add new tree type to the AST
-  # Implement the tree visitor that knows how to traverse the tree
-  # Validation of the tree
-  # Writer. This takes the AST and outputs the source code
-  # No op transformer
-  # Your transformer
+1. Add parsing support
+1. Add new tree type to the AST
+1. Implement the tree visitor that knows how to traverse the tree
+1. Validation of the tree
+1. Writer. This takes the AST and outputs the source code
+1. No op transformer
+1. Your transformer
 
 These steps are not fully independent of course. Your parser will, for example, output trees of the new parse tree type that you added.
 
-= Add parsing support =
+## Add parsing support
 
 In [http://code.google.com/p/traceur-compiler/source/browse/src/syntax/Parser.js Parser.js] find the method `parsePropertyNameAssignment_`. To detect if we are going to parse a method assignment we peek ahead to see if the token following the current token is an `OPEN_PAREN`. If so we call `parsePropertyMethodAssignment_`, a method we are about to write.
 
-{{{
+```js
 /**
  * @return {ParseTree}
  * @private
@@ -69,17 +66,17 @@ parsePropertyMethod_: function() {
   // We will define this next
   return new PropertyMethodAssignment(this.getTreeLocation_(start), name, formalParameterList, functionBody);
 },
-}}}
+```
 
-The code for this is almost identical to parseFunctionExpression_ with the exception that we don’t have an optional name.
+The code for this is almost identical to `parseFunctionExpression_` with the exception that we don’t have an optional name.
 
-= Add the ParseTreeType =
+## Add the ParseTreeType
 
 In the code above we create a new instance of a `PropertyMethodAssignment` tree. The AST is built of “typed” parse tree nodes. Each of these have a type created by converting a ParseTrees property name from camelCase to ALL_CAPITALS_UNDERSCORED. The property names are defined in `ParseTrees.js`. For this example we add:
 
 `ParseTrees.js`
 
-{{{
+```js
 /**
  * @param {traceur.util.SourceRange} location
  * @param {traceur.syntax.Token} name
@@ -92,17 +89,17 @@ PropertyMethodAssignment: create(
     'name',
     'formalParameterList',
     'functionBody'),
-}}}
+```
 
-Adding this property will add a new type, ParseTreeType.PROPERTY_METHOD_ASSIGNMENT.
+Adding this property will add a new type, `ParseTreeType.PROPERTY_METHOD_ASSIGNMENT`.
 
-= Parse Tree Visitors =
+## Parse Tree Visitors
 
 A big part of Traceur is driven by tree visitors. For example, writer, validator and transformer all extend the ParseTreeVisitor class. Since the `PropertyMethodAssignment` consists of name, formal parameters and a function body a visitor need to visit these parts. The name part is just a single token which is a leaf in the AST we don’t need to include that.
 
 `ParseTreeVisitor.js`
 
-{{{
+```js
 /**
  * @param {traceur.syntax.trees.PropertyMethodAssignment} tree
  */
@@ -110,15 +107,15 @@ visitPropertyMethodAssignment: function(tree) {
   this.visitAny(tree.formalParameterList);
   this.visitAny(tree.functionBody);
 },
-}}}
+```
 
 `visitAny` checks the type of the tree and calls the correct method to visit the sub trees as needed.
 
-= Validation =
+## Validation
 
 We have a validation step included after every single transformation. It should probably be optional but it is useful to find invalid transformations. The validation pass is another tree visitor that just validates the type of the different fields of the parse trees. In our case we need to update the validation of `visitObjectLiteralExpression` to also allow our new method assignment tree:
 
-{{{
+```js
 /**
  * @param {traceur.syntax.trees.ObjectLiteralExpression} tree
  */
@@ -139,13 +136,13 @@ visitObjectLiteralExpression: function(tree) {
     this.visitAny(propertyNameAndValue);
   }
 },
-}}}
+```
 
-= Tree Writer =
+### Tree Writer
 
 Even though ES5 code should never contain property method assignments we want to be able to serialize such a tree to a string. This is done by the `ParseTreeWriter` which is another parse tree visitor class. The code for this is once again pretty trivial:
 
-{{{
+```js
 /**
  * @param {PropertyMethodAssignment} tree
  */
@@ -156,9 +153,9 @@ visitPropertyMethodAssignment: function(tree) {
   this.write_(TokenType.CLOSE_PAREN);
   this.visitAny(tree.functionBody);
 },
-}}}
+```
 
-= The transformer =
+## The transformer
 
 The `ProgramTransformer` is responsible for transforming the initial parse tree into a parse tree that ES5 can understand. The `ProgramTransformer` consists of several different `ParseTreeTransformer`s; usually one per feature.
 
@@ -166,7 +163,7 @@ The base class for all the transformers is the `ParseTreeTransformer`. It has on
 
 `ParseTreeTransformer.js`
 
-{{{
+```js
 /**
  * @param {PropertyMethodAssignment} tree
  * @return {ParseTree}
@@ -181,7 +178,7 @@ transformPropertyMethodAssignment: function(tree) {
   return new PropertyMethodAssignment(null, tree.name, parameters,
                                       functionBody);
 },
-}}}
+```
 
 The code for this includes an optimization. If none of the subtrees needed to be transformed by the current transformation pass we just pass on the original tree. This reduces GC churn since in most cases the trees are not transformed.
 
@@ -194,7 +191,7 @@ The semantics of the property method shorthand is to create a non enumerable pro
 
 Given an object literal with a method in it:
 
-{{{
+```js
 var object = {
   prop: 42,
   // No need for function
@@ -202,11 +199,11 @@ var object = {
     return this.prop;
   }
 };
-}}}
+```
 
 we want to generate code that looks something like this
 
-{{{
+```js
 var object = (function(obj) {
   Object.defineProperty(obj, 'method', {enumerable: false});
   return obj;
@@ -217,20 +214,20 @@ var object = (function(obj) {
     return this.prop;
   }
 });
-}}}
+```
 
 It might have been tempting to put the object literal inside a function but whenever possible keep things in the current scope or you will have to take care of things like arguments, this, return, breaks, continue etc.
 
 The actual code we generate is slightly different. We use a runtime function to reduce the amount of code we generate.
 
-{{{
+```js
 traceur.runtime.markMethods( /* original object literal */,
                              /* array of method names */ )
-}}}
+```
 
 We also define `markMethods` in `runtime.js` as:
 
-{{{
+```js
 /**
  * Marks properties as non enumerable.
  * @param {Object} object
@@ -243,7 +240,7 @@ function markMethods(object, names) {
   });
   return object;
 }
-}}}
+```
 
 Now that we know what we need to generate we need to figure out how to get the relevant information. 
 
@@ -251,7 +248,7 @@ The solution I ended up using was to use a stack. Any time we enter an object li
 
 To do all this we create a new file called `PropertyMethodAssigmentTransformer.js` and create a new transformer.
 
-{{{
+```js
 transformPropertyMethodAssignment: function(tree) {
   addMethod(tree.name);
 
@@ -267,11 +264,11 @@ transformPropertyMethodAssignment: function(tree) {
   var fun = createFunctionDeclaration(name, parameters, functionBody);
   return new PropertyNameAssignment(tree.location, tree.name, fun);
 }
-}}}
+```
 
 As you can see we recursively transform the subparts of the tree. If we forget to do this nested object literals will not be handled correctly.
 
-{{{
+```js
 /**
   * @param {ObjectLiteralExpression} tree
   * @return {ParseTree}
@@ -300,11 +297,11 @@ transformObjectLiteralExpression: function(tree) {
   
   return markMethods(literal, methods);
 },
-}}}
+```
 
 One thing that is worth pointing out is that the parse trees in Traceur are all immutable. It makes things much easier to reason about since we know that if the result of transformList is the same as the original list no transformations were made.
 
-{{{
+```js
 function markMethods(objectLit, methodTokens) {
   // traceur.runtime.markMethods
   var markMethods = createMemberExpression(TRACEUR, RUNTIME, MARK_METHODS);
@@ -320,12 +317,12 @@ function markMethods(objectLit, methodTokens) {
                               createArgumentList(objectLit,
                         createArrayLiteralExpression(methodNames)));
 }
-}}}
+```
 
-= Creating your own transformation passes =
+## Creating your own transformation passes
 
 This pass is pretty simple but as you might have noticed there is still quite a lot of boiler plate code to add. The easiest way to add a new pass is still to look at a previous pass to see what was added for that, either by looking at the diffs or by searching for references to it in the code. When I wrote this I looked a lot at the [http://code.google.com/p/traceur-compiler/source/detail?r=284 PropertyNameShorthand change].
 
-= Contributions =
+## Contributions
 
 See [Contributions] page for details
