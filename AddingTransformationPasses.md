@@ -1,4 +1,4 @@
-The code for this article was submitted as [http://code.google.com/p/traceur-compiler/source/detail?r=87ea1a9d3182a163c28a98e80eb6cb059d3452cb revision 312]. It is very likely that these instructions will get out of sync.
+The code for this article was submitted as [http://code.google.com/p/traceur-compiler/source/detail?r=87ea1a9d3182a163c28a98e80eb6cb059d3452cb. It is very likely that these instructions will get out of sync.
 
 ## Introduction
 
