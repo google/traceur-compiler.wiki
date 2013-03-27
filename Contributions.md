@@ -1,4 +1,4 @@
-Traceur Compiler is an open source project. It is licensed using the *Apache Software License 2.0*. We do accept pull request but before you send a pull request please ensure that you do all the following things:
+Traceur Compiler is an open source project. It is licensed using the **Apache Software License 2.0**. We do accept pull request but before you send a pull request please ensure that you do all the following things:
 
 1. File a bug at http://code.google.com/p/traceur-compiler/issues/list (if there isn’t one already).
 1. Make sure that the bug references a strawman or an approved proposal at http://wiki.ecmascript.org/. We will not accept any patches that are not on the track for future versions of JavaScript.
