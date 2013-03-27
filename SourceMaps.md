@@ -2,7 +2,7 @@ How to translate output source coordinates to input source coordinates
 
 ## Introduction
 
-Traceur compiles futuristic ECMAScript into JavaScript that can run in today's browsers. A *Source Map* relates the low-level output to the original source.  Runtime error messages in the low-level code and  debugging tools running on the generated source can use the source map information to convert their output to reference the original source.
+Traceur compiles futuristic ECMAScript into JavaScript that can run in today's browsers. A **Source Map** relates the low-level output to the original source.  Runtime error messages in the low-level code and  debugging tools running on the generated source can use the source map information to convert their output to reference the original source.
 
 Traceur uses Mozilla's source map implementation, https://github.com/mozilla/source-map 
 
