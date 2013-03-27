@@ -7,5 +7,6 @@ Traceur Compiler is an open source project. It is licensed using the Apache Soft
   # File a bug at http://code.google.com/p/traceur-compiler/issues/list (if there isn’t one already).
   # Make sure that the bug references a strawman or an approved proposal at http://wiki.ecmascript.org/. We will not accept any patches that are not on the track for future versions of JavaScript.
   # Please email traceur-compiler-discuss@googlegroups.com informing people what feature you want to implement and how you plan to implement this.
-  # Due to legal reasons, all contributors must sign a contributor license agreement, either for an [http://code.google.com/legal/individual-cla-v1.0.html individual] or [http://code.google.com/legal/corporate-cla-v1.0.html corporation], before a patch can be accepted.
+  # Due to legal reasons, all contributors must sign a contributor license agreement, either for an [http://code.google.com/legal/individual-cla-v1.0.html individual] or [http://code.google.com/legal/corporate-cla-v1.0.html corporation], before a patch can be accepted.\
+  # Add an entry to the `AUTHORS` file with your name and email.
   # We also use http://codereview.appspot.com/ for code reviews.
