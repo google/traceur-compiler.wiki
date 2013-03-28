@@ -1,4 +1,4 @@
-#summary How to try out Traceur
+'''How to try out Traceur'''
 
 Traceur is a compiler that takes ECMAScript Edition 6 (including classes, generators, destructuring and much more)  and compiles it down to regular Javascript (ECMAScript Edition 5) that runs in your browser. Traceur itself is written in ES6, compiled to ES5, which means you can host the compiler directly in your pages and compile Traceur code on the fly.
 
