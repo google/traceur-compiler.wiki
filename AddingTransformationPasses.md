@@ -325,4 +325,4 @@ This pass is pretty simple but as you might have noticed there is still quite a 
 
 ## Contributions
 
-See [Contributions] page for details
+See [contributing page](https://github.com/google/traceur-compiler/blob/master/CONTRIBUTING.md) for details
