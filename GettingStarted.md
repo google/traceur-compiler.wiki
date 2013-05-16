@@ -73,7 +73,7 @@ The ```traceur.js``` script is the main entrypoint for the Traceur-to-Javascript
   <head>
     ...
     <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js"
-        type="text/javascript"></script> `
+        type="text/javascript"></script>
     <script src="https://traceur-compiler.googlecode.com/git/src/bootstrap.js"
         type="text/javascript"></script> 
   </head>
