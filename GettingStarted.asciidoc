@@ -11,7 +11,7 @@ First, let's build the skeleton of a page:
 ```html
 <html> 
   <head>
-    <title>Hello, World!</title>
+    <title>Hello, Mohammed!</title>
   </head> 
   <body>
     <h1 id="message"></h1>
