@@ -103,6 +103,8 @@ Adding this property will add a new type, `ParseTreeType.PROPERTY_METHOD_ASSIGNM
 
 ## Parse Tree Visitors
 
+`*** Note that this file is now generated from trees.json during the make process`
+
 A big part of Traceur is driven by tree visitors. For example, writer, validator and transformer all extend the ParseTreeVisitor class. Since the `PropertyMethodAssignment` consists of name, formal parameters and a function body a visitor need to visit these parts. The name part is just a single token which is a leaf in the AST we don’t need to include that.
 
 `ParseTreeVisitor.js`
