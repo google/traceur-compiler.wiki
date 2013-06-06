@@ -72,23 +72,31 @@ The code for this is almost identical to `parseFunctionExpression_` with the exc
 
 ## Add the ParseTreeType
 
-In the code above we create a new instance of a `PropertyMethodAssignment` tree. The AST is built of “typed” parse tree nodes. Each of these have a type created by converting a ParseTrees property name from camelCase to ALL_CAPITALS_UNDERSCORED. The property names are defined in `ParseTrees.js`. For this example we add:
+In the code above we create a new instance of a `PropertyMethodAssignment` tree. The AST is built of “typed” parse tree nodes. Each of these have a type created by converting a ParseTrees property name from camelCase to ALL_CAPITALS_UNDERSCORED. The property names are defined in `trees.json`. For this example we add:
 
-`ParseTrees.js`
+`trees.json`
 
 ```js
-/**
- * @param {traceur.util.SourceRange} location
- * @param {traceur.syntax.Token} name
- * @param {traceur.syntax.trees.FormalParameterList} formalParameterList
- * @param {traceur.syntax.trees.Block} functionBody
- * @constructor
- * @extends {ParseTree}
- */
-PropertyMethodAssignment: create(
-    'name',
-    'formalParameterList',
-    'functionBody'),
+"PropertyMethodAssignment": {
+    "location": [
+      "SourceRange"
+    ],
+    "isStatic": [
+      "boolean"
+    ],
+    "isGenerator": [
+      "boolean"
+    ],
+    "name": [
+      "Token"
+    ],
+    "formalParameterList": [
+      "FormalParameterList"
+    ],
+    "functionBody": [
+      "FunctionBody"
+    ]
+  }
 ```
 
 Adding this property will add a new type, `ParseTreeType.PROPERTY_METHOD_ASSIGNMENT`.
