@@ -1,17 +1,17 @@
 # Language Features
 
-  * [Classes](#Classes)
-  * [Modules](#Modules)
-  * [Iterators and For Of Loops](#Iterators_and_For_Of_Loops)
-  * [Generators](#Generators)
-  * [Deferred Functions](#Deferred_Functions) - _Strawman_
-  * [Block Scoped Bindings](#Block_Scoped_Bindings)
-  * [Destructuring Assignment](#Destructuring_Assignment)
-  * [Default Parameters](#Default_Parameters)
-  * [Rest Parameters](#Rest_Parameters)
-  * [Spread Operator](#Spread_Operator)
-  * [Object Initialiser Shorthand](#Object_Initialiser_Shorthand)
-  * [Property Method Assignment](#Property_Method_Assignment)
+  * [Classes](LanguageFeatures#Classes)
+  * [Modules](LanguageFeatures#Modules)
+  * [Iterators and For Of Loops](LanguageFeatures#Iterators_and_For_Of_Loops)
+  * [Generators](LanguageFeatures#Generators)
+  * [Deferred Functions](LanguageFeatures#Deferred_Functions) - _Strawman_
+  * [Block Scoped Bindings](LanguageFeatures#Block_Scoped_Bindings)
+  * [Destructuring Assignment](LanguageFeatures#Destructuring_Assignment)
+  * [Default Parameters](LanguageFeatures#Default_Parameters)
+  * [Rest Parameters](LanguageFeatures#Rest_Parameters)
+  * [Spread Operator](LanguageFeatures#Spread_Operator)
+  * [Object Initialiser Shorthand](LanguageFeatures#Object_Initialiser_Shorthand)
+  * [Property Method Assignment](LanguageFeatures#Property_Method_Assignment)
 
 ## Property Method Assignment
 
