@@ -2,16 +2,16 @@
 
   * [Classes](LanguageFeatures#classes)
   * [Modules](LanguageFeatures#modules)
-  * [Iterators and For Of Loops](LanguageFeatures#iterators_and_for_of_loops)
+  * [Iterators and For Of Loops](LanguageFeatures#iterators-and-for-of-loops)
   * [Generators](LanguageFeatures#generators)
-  * [Deferred Functions](LanguageFeatures#deferred_functions) - _Strawman_
-  * [Block Scoped Bindings](LanguageFeatures#block_scoped_bindings)
-  * [Destructuring Assignment](LanguageFeatures#destructuring_assignment)
-  * [Default Parameters](LanguageFeatures#default_parameters)
-  * [Rest Parameters](LanguageFeatures#rest_parameters)
-  * [Spread Operator](LanguageFeatures#spread_operator)
-  * [Object Initialiser Shorthand](LanguageFeatures#object_initialiser_shorthand)
-  * [Property Method Assignment](LanguageFeatures#property_method_assignment)
+  * [Deferred Functions](LanguageFeatures#deferred-functions) - _Strawman_
+  * [Block Scoped Bindings](LanguageFeatures#block-scoped-bindings)
+  * [Destructuring Assignment](LanguageFeatures#destructuring-assignment)
+  * [Default Parameters](LanguageFeatures#default-parameters)
+  * [Rest Parameters](LanguageFeatures#rest-parameters)
+  * [Spread Operator](LanguageFeatures#spread-operator)
+  * [Object Initialiser Shorthand](LanguageFeatures#object-initialiser-shorthand)
+  * [Property Method Assignment](LanguageFeatures#property-method-assignment)
 
 ## Property Method Assignment
 
