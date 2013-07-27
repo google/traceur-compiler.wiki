@@ -1,6 +1,6 @@
 # Language Features
 
-  * [Classes](LanguageFeatures#Classes)
+  * [Classes](LanguageFeatures#classes)
   * [Modules](LanguageFeatures#Modules)
   * [Iterators and For Of Loops](LanguageFeatures#Iterators_and_For_Of_Loops)
   * [Generators](LanguageFeatures#Generators)
