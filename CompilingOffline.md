@@ -19,7 +19,7 @@ greeter.sayHi();
 Invoke the compiler like so:
 
 ```bash
-  $ ./traceurc greeter.js
+  $ ./traceur greeter.js
 ```
 
 This will create an `out/` directory containing `greeter.js` which has all Traceur extensions desugared to plain Javascript.
