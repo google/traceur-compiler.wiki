@@ -1,6 +1,6 @@
-How to use the traceurc to compile to Javascript from the command line.
+How to use the traceur to compile to Javascript from the command line.
 
-Traceur includes a shell script `traceurc` to let you compile Javascript code with Traceur extensions down to vanilla Javascript. You can then use this Javascript directly without needing to include the compiler.
+Traceur includes a shell script `traceur` to let you compile Javascript code with Traceur extensions down to vanilla Javascript. You can then use this Javascript directly without needing to include the compiler.
 
 ## Compiling Files
 
