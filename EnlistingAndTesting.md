@@ -41,7 +41,7 @@ to allow access to local files.
 
 ### Local web server
 
-There are bunch of simple web servers out there. Since we already depend on Node.js you can install the npm package [http-server](https://npmjs.org/package/http-server) by doing `npm install -g http-server`. Once installed, run the following command on from the root directory of traceur and navigate to :
+There are bunch of simple web servers out there. Since we already depend on Node.js you can install the npm package [http-server](https://npmjs.org/package/http-server) by doing `npm install -g http-server`. Once installed, run the following command from the root directory of traceur and navigate to :
 
 ```sh
 $ http-server
