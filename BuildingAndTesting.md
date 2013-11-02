@@ -34,6 +34,8 @@ The feature tests are likely the most interesting. They show what kinds of exten
 
 We have two ways to run the tests: using node on the command line and in the browser. The node tests are 10x faster; the browser test are easier to debug.
 
+In addition to these tests, traceur is a self-compiling compiler. Changes to fundamental aspects, like the class system or modules, may break the compiler. In these cases, running the build twice will verify that the self-hosting is still operational. The first 'make force' rebuilds the compiler and the second 'make force' uses that result on the compiler again. Since failure results in a broken system, you need to use 'make clean' to recover, it pulls the compiler from the previous commit (which you tested right ;-).
+
 ## From the Command Line
 
 ```sh
