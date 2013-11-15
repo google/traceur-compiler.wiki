@@ -29,12 +29,13 @@ This will create an `out/` directory containing `greeter.js` which has all Trace
 We can test the `greeter.js` we just compiled with a minimal HTML page like:
 
 ```html
-<html> 
-  <head> 
-    <script src="out/greeter.js"></script> 
-  </head> 
-  <body> 
-  </body> 
+<html>
+  <head>
+    <script src="out/greeter.js" type="text/javascript"></script>
+  </head>
+  <body>
+  You should see "Hi!" in your console.
+  </body>
 </html>
 ```
 
