@@ -1,10 +1,17 @@
 **How to try out Traceur**
 
-Traceur is a compiler that takes ECMAScript Edition 6 (including classes, generators, destructuring and much more)  and compiles it down to regular Javascript (ECMAScript Edition 5) that runs in your browser. Traceur itself is written in ES6, compiled to ES5, which means you can host the compiler directly in your pages and compile Traceur code on the fly.
+Traceur is a compiler that takes ECMAScript Edition 6 (including classes, generators, destructuring and much more)  and compiles it down to regular Javascript (ECMAScript Edition 5) that runs in your browser. 
+
+You can try Traceur in several ways:
+* Typing or pasting ES6 code into the [Read-eval-print-loop](http://google.github.io/traceur-compiler/demo/repl.html) page.
+* Include Traceur in a Web page and compile ES6 script content on the fly (see below)
+* Use `node` to [compile ES6 to ES5 offline](https://github.com/google/traceur-compiler/wiki/CompilingOffline) and include the result in Web pages or just run the result in node.
+
+Traceur itself is written in ES6, compiled to ES5: read the Traceur source to see how dramatic ES6 changes how JavaScript can be developed.
 
 # Hello, World!
 
-To demonstrate, we'll build a little web page that includes a chunk of embedded Traceur code. When the page loads, it will execute that code and stick "Hello, World" onto the page. You can see the final result [here](http://traceur-compiler.googlecode.com/git/example/hello.html).
+To demonstrate, we'll build a little web page that includes a chunk of embedded Traceur code. When the page loads, it will execute that code and stick "Hello, World" onto the page. You can see the final result [here](http://google.github.io/traceur-compiler/example/hello.html).
 
 First, let's build the skeleton of a page:
 
@@ -21,12 +28,16 @@ First, let's build the skeleton of a page:
 
 ## A Touch of Class
 
-The goal is to have that ```<h1>``` include our generated message when the page loads. To do that, let's add a script tag with our Traceur code:
+The goal is to have that ```<h1>``` include our generated message when the page loads. Let's do that with a little ES6 code:
 
 ```html
 <html>
   ...
   <body>
+    <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js" 
+        type="text/javascript"></script>
+    <script src="https://traceur-compiler.googlecode.com/git/src/bootstrap.js"
+        type="text/javascript"></script>
     <script type="text/traceur">
       class Greeter {
         constructor(message) {
@@ -47,46 +58,12 @@ The goal is to have that ```<h1>``` include our generated message when the page 
 </html>
 ```
 
-As you can see, we're using a couple of features that vanilla ECMAscript doesn't support: classes, and ```let``` for block scoped variables. Also notice that the script tag is using ```"text/traceur"``` as its type instead of the usual ```"text/javascript"```.
-
-## Let's Get Compiling
-
-Open this page in your browser and you'll get nothing. The problem is it has no idea what to do with that ```<script>``` tag. To fix that, we need to include the compiler:
-
-```html
-<html> 
-  <head>
-    ...
-    <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js" 
-        type="text/javascript"></script> 
-  </head>
-  ...
-</html>
-```
-
-## Pulling Yourself Up By Your Bootstraps
-
-The ```traceur.js``` script is the main entrypoint for the Traceur-to-Javascript compiler. So with this, we *can* compile Traceur code, but the compiler by itself doesn't do anything. We need one more piece:
-
-```html
-<html> 
-  <head>
-    ...
-    <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js"
-        type="text/javascript"></script>
-    <script src="https://traceur-compiler.googlecode.com/git/src/bootstrap.js"
-        type="text/javascript"></script> 
-  </head>
-  ...
-</html>
-```
-
-The ```bootstrap.js``` script is a little bit of glue. When the page loads, it finds all of the ```<script type="text/traceur">``` tags, compiles their contents down to vanilla Javascript and then has the browser evaluate it.
-
-Now refresh the page and you should see a greeting.
+The first file included above is the traceur compiler; next comes a small file of JS to apply the compiler to the Web page.  In the third `script` tag we're using a couple of ES6 features that vanilla ECMAscript doesn't support: classes, and ```let``` for block scoped variables. Notice that this script tag is using ```"text/traceur"``` as its type instead of the usual ```"text/javascript"```: that's how `bootstrap.js` knows to compile the ES6 source into ES5 and insert the ES5 back in the page. When the page loads, it finds all of the ```<script type="text/traceur">``` tags, compiles their contents down to vanilla Javascript and then has the browser evaluate it.
 
 # Using It On Your Own Pages
 
 The example here is pointing directly to ```traceur.js``` and ```bootstrap.js``` on the code repo here. That works, but you may want to pull those down and host them yourself.
+
+To go beyond simple demo pages, you can [compile multiple ES6 sources into a single ES5 file "offline"](https://github.com/google/traceur-compiler/wiki/CompilingOffline) and include the result in a Web page for faster loading.
 
 If you run into any problems, please [let us know](http://groups.google.com/group/traceur-compiler-discuss).
