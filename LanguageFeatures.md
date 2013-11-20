@@ -61,24 +61,23 @@ document.body.appendChild(button);
 
 ## Modules
 
-[Modules](http://wiki.ecmascript.org/doku.php?id=harmony:modules) are not ready to use yet in Traceur, but they are partially implemented. Modules try to solve many issues in dependencies and deployment, allowing users to name external modules, import specific exported names from those modules, and keep these names separate.
+[Modules](http://wiki.ecmascript.org/doku.php?id=harmony:modules) are partially implemented. Modules try to solve many issues in dependencies and deployment, allowing users to create modules with explicit exports, import specific exported names from those modules, and keep these names separate.
 
 ```js
-module Profile {
-  // module code
-  export var firstName = 'David';
-  export var lastName = 'Belle';
-  export var year = 1973;
-}
+// Profile.js
+export var firstName = 'David';
+export var lastName = 'Belle';
+export var year = 1973;
+```
 
-module ProfileView {
-  import Profile.{firstName, lastName, year};
+```js
+// ProfileView.js
+import {firstName, lastName, year} from '/Profile';
 
-  function setHeader(element) {
-    element.textContent = firstName + ' ' + lastName;
-  }
-  // rest of module
+function setHeader(element) {
+  element.textContent = firstName + ' ' + lastName;
 }
+// rest of module
 ```
 
 ## Iterators and For Of Loops
