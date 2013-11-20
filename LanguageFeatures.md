@@ -90,12 +90,13 @@ for (let element of [1, 2, 3]) {
 }
 ```
 
-You can also create your own iterable objects. Normally this is done via the `yield` keyword (discussed below in [Generators](#Generators) but it could be done explicitly by returning an object that has `__iterator__`:
+You can also create your own iterable objects. Normally this is done via the `yield` keyword (discussed below in [Generators](#Generators) but it could be done explicitly by returning an object that has `'@@iterator'`:
 
 ```js
+var iterator = '@@iterator';  // Should really be Symbol.iterator.
 function iterateElements(array) {
   return {
-    __iterator__: function() {
+    [iterator]: function() {
       var index = 0;
       var current;
       return {
@@ -117,7 +118,7 @@ function iterateElements(array) {
 
 ## Generators
 
-[Generators](http://wiki.ecmascript.org/doku.php?id=harmony:generators) make it easy to create iterators. Instead of tracking state yourself and implementing `__iterator__`, you just use `yield` (or `yield*` to yield each element in an iterator):
+[Generators](http://wiki.ecmascript.org/doku.php?id=harmony:generators) make it easy to create iterators. Instead of tracking state yourself and implementing `'@@iterator'`, you just use `yield` (or `yield*` to yield each element in an iterator):
 
 ```js
 // A binary tree class.
