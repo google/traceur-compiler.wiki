@@ -152,48 +152,6 @@ for (let node of inorder(tree)) {
 
 A generator function needs to be anotated as `function*` instead of just `function`.
 
-## Deferred Functions
-
-[Deferred functions](http://wiki.ecmascript.org/doku.php?id=strawman:deferred_functions) allow you to write asynchronous non-blocking code without writing callback functions, which don't compose well. With deferred functions, you can use !JavaScript control flow constructs that you're used to, inline with the rest of your code.
-
-```js
-function deferredAnimate(element) {
-    for (var i = 0; i < 100; ++i) {
-        element.style.left = i;
-        await deferredTimeout(20);
-    }
-};
-
-deferredAnimate(document.getElementById('box'));
-```
-
-Deferred functions use await expressions to suspend execution and return an object that represents the continuation of the function.
-
-## Block Scoped Bindings
-
-[Block scoped bindings](http://wiki.ecmascript.org/doku.php?id=harmony:block_scoped_bindings) provide scopes other than the function and top level scope. This ensures your variables don't leak out of the scope they're defined:
-
-```js
-{
-  const tmp = a;
-  a = b;
-  b = tmp;
-}
-alert(tmp); // error: 'tmp' is not defined.
-```
-
-It's also useful for capturing variables in a loop:
-
-```js
-let funcs = [];
-for (let i of [4,5,6]) {
-  funcs.push(function() { return i; });
-}
-for (var func of funcs) {
-  console.log(func()); // 4, 5, 6
-}
-```
-
 ## Destructuring Assignment
 
 [Destructuring assignment](http://wiki.ecmascript.org/doku.php?id=harmony:destructuring) is a nice way to assign or initialize several variables at once:
@@ -294,3 +252,46 @@ var object = {
 ```
 
 This [proposal](http://wiki.ecmascript.org/doku.php?id=harmony:concise_object_literal_extensions#methods) makes this a valid way to define methods on objects.
+
+## Block Scoped Bindings
+
+[Block scoped bindings](http://wiki.ecmascript.org/doku.php?id=harmony:block_scoped_bindings) provide scopes other than the function and top level scope. This ensures your variables don't leak out of the scope they're defined:
+
+```js
+{
+  const tmp = a;
+  a = b;
+  b = tmp;
+}
+alert(tmp); // error: 'tmp' is not defined.
+```
+
+It's also useful for capturing variables in a loop:
+
+```js
+let funcs = [];
+for (let i of [4,5,6]) {
+  funcs.push(function() { return i; });
+}
+for (var func of funcs) {
+  console.log(func()); // 4, 5, 6
+}
+```
+
+
+## Deferred Functions
+
+[Deferred functions](http://wiki.ecmascript.org/doku.php?id=strawman:deferred_functions) allow you to write asynchronous non-blocking code without writing callback functions, which don't compose well. With deferred functions, you can use JavaScript control flow constructs that you're used to, inline with the rest of your code.
+
+```js
+function deferredAnimate(element) {
+    for (var i = 0; i < 100; ++i) {
+        element.style.left = i;
+        await deferredTimeout(20);
+    }
+};
+
+deferredAnimate(document.getElementById('box'));
+```
+
+Deferred functions use await expressions to suspend execution and return an object that represents the continuation of the function.
