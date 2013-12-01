@@ -293,4 +293,4 @@ var object = {
 };
 ```
 
-This [proposal](http://wiki.ecmascript.org/doku.php?id=harmony:concise_object_literal_extensions#methods) makes this a valid way to define methods on objects. The methods are non enumerable so that they behave like the methods on the built in objects.
+This [proposal](http://wiki.ecmascript.org/doku.php?id=harmony:concise_object_literal_extensions#methods) makes this a valid way to define methods on objects.
