@@ -150,7 +150,7 @@ for (let node of inorder(tree)) {
 }
 ```
 
-A generator function needs to be anotated as `function*` instead of just `function`.
+A generator function needs to be annotated as `function*` instead of just `function`.
 
 ## Destructuring Assignment
 
