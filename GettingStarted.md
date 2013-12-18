@@ -16,6 +16,7 @@ To demonstrate, we'll build a little web page that includes a chunk of embedded 
 First, let's build the skeleton of a page:
 
 ```html
+<!DOCTYPE html>
 <html> 
   <head>
     <title>Hello, Mohammed!</title>
@@ -31,6 +32,7 @@ First, let's build the skeleton of a page:
 The goal is to have that ```<h1>``` include our generated message when the page loads. Let's do that with a little ES6 code:
 
 ```html
+<!DOCTYPE html>
 <html>
   ...
   <body>
