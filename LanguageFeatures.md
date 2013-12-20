@@ -79,7 +79,37 @@ function setHeader(element) {
 }
 // rest of module
 ```
+These modules can be loaded in several ways. We'll just show a couple of ways to get you started.
 
+In a Web page you can use `script` tags with `type="module"`:
+```html
+<script type="module" src="ProfileView.js"></script>
+```
+and the `WebPageTranscoder`:
+```js
+ new traceur.WebPageTranscoder(document.location.href).run(function() {
+    // things you want to do with the modules.
+  });
+```
+See for example, [runner.html](https://github.com/google/traceur-compiler/blob/master/test/runner.html#L50).
+
+On the traceur command line you can load them with `Loader.import`:
+```js
+    function getLoader() {
+      var LoaderHooks = traceur.modules.LoaderHooks;
+      var loaderHooks = new LoaderHooks(new traceur.util.ErrorReporter(), url);
+      return new traceur.modules.CodeLoader(loaderHooks);
+    }
+    getLoader().import('../src/traceur.js',
+        function(mod) {
+          console.log('DONE');
+        },
+        function(error) {
+          console.error(error);
+        }
+    );
+```
+See for example, [repl.html](https://github.com/google/traceur-compiler/blob/master/demo/repl.html#L162).
 ## Iterators and For Of Loops
 
 [Iterators](http://en.wikipedia.org/wiki/Iterator) are objects that can traverse a container. It's a useful way to make a class work inside a for of loop. The interface is similar to the [iterators](http://wiki.ecmascript.org/doku.php?id=harmony:iterators) proposal. Iterating with a for of loop looks like:
