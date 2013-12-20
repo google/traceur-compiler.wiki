@@ -4,7 +4,7 @@
   * [Modules](LanguageFeatures#modules)
   * [Iterators and For Of Loops](LanguageFeatures#iterators-and-for-of-loops)
   * [Generators](LanguageFeatures#generators)
-  * [Deferred Functions](LanguageFeatures#deferred-functions) - _Strawman_
+  * [Promises](LanguageFeatures#promises)
   * [Block Scoped Bindings](LanguageFeatures#block-scoped-bindings)
   * [Destructuring Assignment](LanguageFeatures#destructuring-assignment)
   * [Default Parameters](LanguageFeatures#default-parameters)
@@ -308,7 +308,9 @@ for (var func of funcs) {
 ```
 
 
-## Deferred Functions
+## Promises
+
+Currently we have a version of Promises which needs to be documented here.
 
 [Deferred functions](http://wiki.ecmascript.org/doku.php?id=strawman:deferred_functions) allow you to write asynchronous non-blocking code without writing callback functions, which don't compose well. With deferred functions, you can use JavaScript control flow constructs that you're used to, inline with the rest of your code.
 
