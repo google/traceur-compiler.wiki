@@ -72,7 +72,7 @@ export var year = 1973;
 
 ```js
 // ProfileView.js
-import {firstName, lastName, year} from '/Profile';
+import {firstName, lastName, year} from './Profile';
 
 function setHeader(element) {
   element.textContent = firstName + ' ' + lastName;
@@ -93,10 +93,9 @@ for (let element of [1, 2, 3]) {
 You can also create your own iterable objects. Normally this is done via the `yield` keyword (discussed below in [Generators](#Generators) but it could be done explicitly by returning an object that has `'@@iterator'`:
 
 ```js
-var iterator = '@@iterator';  // Should really be Symbol.iterator.
 function iterateElements(array) {
   return {
-    [iterator]: function() {
+    [Symbol.iterator]: function() {
       var index = 0;
       var current;
       return {
