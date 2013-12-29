@@ -61,7 +61,7 @@ document.body.appendChild(button);
 
 ## Modules
 
-[Modules](http://wiki.ecmascript.org/doku.php?id=harmony:modules) are partially implemented. Modules try to solve many issues in dependencies and deployment, allowing users to create modules with explicit exports, import specific exported names from those modules, and keep these names separate.
+[Modules](https://github.com/jorendorff/js-loaders/tree/master/specs) are mostly implemented, with some parts of the Loader API still to be corrected.  Modules try to solve many issues in dependencies and deployment, allowing users to create modules with explicit exports, import specific exported names from those modules, and keep these names separate.
 
 ```js
 // Profile.js
