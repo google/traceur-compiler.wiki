@@ -21,10 +21,13 @@ To see if everything works, build and run the tests...
 Traceur is self-hosted: the compiler is written in ES6 and built by compiling down to standard ES5. To build:
 
 ```sh
-$ make force
+$ make clean
+$ make
 ```
+After the first pass you don't need `make clean` unless you are working on the build system or self-hosting module system. The `make clean` removes built files created by older compilers you may have run.
 
-The build requires Node.js and `npm install`. The ES.next module system creates most of the dependencies when you add an export statement to traceur.js.  The other dependencies are in dep.mk. (We are currently bypassing the dependencies with make force, but the build is fast enough.)
+The build requires Node.js and `npm install`. We use `node_modules/traceur`, our compiler from a previous build, to build ourselves anew. The compiler has three parts, compiled `bin/traceur.js`, `src/runtime/*`, and node adapters `src/node/*`. These files are copied from `node_modules/traceur` into `build` the used to compile the current source into a new `bin/traceur.js`. Then this intermediate `bin/traceur.js` is used to recompile with current `src/node/*` and `src/runtime/*` to complete the self-hosting work.
+
 
 ## Running the Tests
 
