@@ -310,7 +310,23 @@ for (var func of funcs) {
 
 ## Promises
 
-Currently we have a version of Promises which needs to be documented here.
+Currently we have a version of Promises which needs to be documented better here.
+
+```js
+function awaitTimeout(ms) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+function awaitOutput() {
+  console.log( "Ready to await." );
+  await awaitTimeout(1000);
+  console.log( "Await finished." );
+}
+
+awaitOutput();
+```
 
 [Deferred functions](http://wiki.ecmascript.org/doku.php?id=strawman:deferred_functions) allow you to write asynchronous non-blocking code without writing callback functions, which don't compose well. With deferred functions, you can use JavaScript control flow constructs that you're used to, inline with the rest of your code.
 
