@@ -21,7 +21,7 @@ These features are [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:pr
 
 This implements class syntax and semantics as described in the ES6 draft spec. In earlier versions of Traceur we had more feature rich classes but in the spirit of Harmony we have scaled back and are now only supporting the minimal class proposal.
 
-[Classes](http://en.wikipedia.org/wiki/Class_computer_programming) are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Here's an example:
+[Classes](http://en.wikipedia.org/wiki/Class_(computer_programming)) are a great way to reuse code. Several JS libraries provide classes and inheritance, but they aren't mutually compatible. Here's an example:
 
 ```js
 class Monster extends Character {
