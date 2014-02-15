@@ -4,6 +4,4 @@ The top level `index.html` file redirects to the wiki GettingStarted page, so au
 
 # Updating 
 * Content: edit the wiki pages
-* Demos: fast-forward the `gh-pages` branch to match the `master` branch.
-
-> Never diverge `gh-pages` from `master`, always use `git merge --ff-only master`
+* Demos: One patch on the gh-pages branch adds compiled files, so rebase the `gh-pages` branch from `master` branch, then rebuild and commit result. 
