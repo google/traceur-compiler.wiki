@@ -31,7 +31,8 @@ We can test the `greeter.js` we just compiled with a minimal HTML page like:
 ```html
 <html>
   <head>
-    <script src="out/greeter.js" type="text/javascript"></script>
+    <script src="bin/traceur-runtime.js"></script>
+    <script src="out/greeter.js"></script>
   </head>
   <body>
   You should see "Hi!" in your console.
