@@ -1,15 +1,17 @@
-How to use the traceur to compile to Javascript from the command line.
+How to use the traceur to compile to JavaScript files from the command line.
 
-Traceur includes a shell script `traceur` to let you compile Javascript code with Traceur extensions down to vanilla Javascript. You can then use this Javascript directly without needing to include the compiler.
+Traceur includes a shell script `traceur` to let you compile JavaScript code with ES6 and Traceur experimental features down to vanilla ES5. To use the generated file you will need to include a runtime file (bin/traceur-runtime.js). This runtime file contains polyfills as well as helper functions which reduce the generated code size.
 
 ## Compiling Files
 
-First, make sure you have [Node](http://nodejs.org) installed. Then create a Javascript file with some Traceur extensions in it. For example:
+First, make sure you have [Node](http://nodejs.org) installed. Then create a Javascript file with some ES6 features extensions in it. For example:
 
 ```javascript
 // greeter.js
 class Greeter {
-  sayHi() { console.log('Hi!'); }
+  sayHi(name = 'Anonymous') {
+    console.log(`Hi ${name}!`);
+  }
 }
 
 var greeter = new Greeter();
@@ -22,7 +24,9 @@ Invoke the compiler like so:
   $ ./traceur --out out/greeter.js --script greeter.js
 ```
 
-This will create an `out/` directory containing `greeter.js` which has all Traceur extensions desugared to plain Javascript.
+This will create an `out/` directory containing `greeter.js` which has all ES features compiled to plain ES5 JavaScript.
+
+By default, the input files to the command line compiler are treated as anonymous modules, and thus get wrapped. If you want to treat these files as script (global code) use one or more `--script <filename>` command line flags.
 
 ## Using Compiled Files
 
@@ -35,9 +39,7 @@ We can test the `greeter.js` we just compiled with a minimal HTML page like:
     <script src="out/greeter.js"></script>
   </head>
   <body>
-  You should see "Hi!" in your console.
+  You should see "Hi Anonymous!" in your console.
   </body>
 </html>
 ```
-
-Load that in a browser and you should see "Hi!" in your console.
