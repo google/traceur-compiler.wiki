@@ -35,7 +35,7 @@ class Monster extends Character {
     super.attack(character);
   }
 
-  get isAlive() { return this.health > 0; }
+  get isAlive() { return this.health_ > 0; }
   get health() { return this.health_; }
   set health(value) {
     if (value < 0) throw new Error('Health must be non-negative.');
