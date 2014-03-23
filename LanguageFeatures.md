@@ -33,6 +33,8 @@ class Monster extends Character {
 
   attack(character) {
     super.attack(character);
+    // Can also be written as: 
+    // super(character);
   }
 
   get isAlive() { return this.health_ > 0; }
@@ -95,19 +97,19 @@ See for example, [runner.html](https://github.com/google/traceur-compiler/blob/m
 
 On the traceur command line you can load them with `Loader.import`:
 ```js
-    function getLoader() {
-      var LoaderHooks = traceur.modules.LoaderHooks;
-      var loaderHooks = new LoaderHooks(new traceur.util.ErrorReporter(), url);
-      return new traceur.modules.CodeLoader(loaderHooks);
-    }
-    getLoader().import('../src/traceur.js',
-        function(mod) {
-          console.log('DONE');
-        },
-        function(error) {
-          console.error(error);
-        }
-    );
+function getLoader() {
+  var LoaderHooks = traceur.modules.LoaderHooks;
+  var loaderHooks = new LoaderHooks(new traceur.util.ErrorReporter(), url);
+  return new traceur.modules.CodeLoader(loaderHooks);
+}
+getLoader().import('../src/traceur.js',
+  function(mod) {
+    console.log('DONE');
+  },
+  function(error) {
+    console.error(error);
+  }
+);
 ```
 See for example, [repl.html](https://github.com/google/traceur-compiler/blob/master/demo/repl.html#L162).
 ## Iterators and For Of Loops
@@ -132,12 +134,18 @@ function iterateElements(array) {
         get current() {
           return current;
         },
-        moveNext: function() {
+        next: function() {
           if (index < array.length) {
             current = array[index++];
-            return true;
+            return {
+              value: current, 
+              done: false
+            };
           }
-          return false;
+          return {
+            value: undefined, 
+            done: true
+          };
         }
       };
     }
