@@ -22,11 +22,11 @@ This is the list of features that are turned on by default.
 
 And these are only experimental and need to be turned on manually:
 
-* [Block Scoped Binding](LanguageFeatures#block-scoped-binding)
-* [Symbols](LanguageFeatures#symbols)
+* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental)
+* [Symbols](LanguageFeatures#symbols-experimental)
 * [Async Functions](LanguageFeatures#async-functions-experimental)
-* [Types](LanguageFeatures#types)
-* [Annotations](LanguageFeatures#annotations)
+* [Types](LanguageFeatures#types-experimental)
+* [Annotations](LanguageFeatures#annotations-experimental)
 
 All these features are either part of the official ECMAScript Harmony [draft](http://people.mozilla.org/~jorendorff/es6-draft.html) or [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:proposals) unless otherwise noted.
 
