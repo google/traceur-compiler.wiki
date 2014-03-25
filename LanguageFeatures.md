@@ -24,7 +24,7 @@ And these are only experimental and need to be turned on manually:
 
 * [Block Scoped Binding](LanguageFeatures#block-scoped-binding)
 * [Symbols](LanguageFeatures#symbols)
-* [Async Functions](LanguageFeatures#async-functions)
+* [Async Functions](LanguageFeatures#async-functions-experimental)
 * [Types](LanguageFeatures#types)
 * [Annotations](LanguageFeatures#annotations)
 
@@ -469,7 +469,7 @@ expect(greeting).to.be.eql('hello world');
 
 ## Promises
 
-We have a polyfill of Promises. It is used by the [module loader](LanguageFeatures#modules) and the [async functions](LanguageFeatures#async-functions).
+We have a polyfill of Promises. It is used by the [module loader](LanguageFeatures#modules) and the [async functions](LanguageFeatures#async-functions-experimental).
 
 ```js
 function timeout(ms) {
