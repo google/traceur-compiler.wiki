@@ -24,7 +24,7 @@ And these are only experimental and need to be turned on manually:
 
 * [Block Scoped Binding](LanguageFeatures#block-scoped-binding)
 * [Symbols](LanguageFeatures#symbols)
-* [Deferred Functions](LanguageFeatures#deferred-functions)
+* [Async Functions](LanguageFeatures#async-functions)
 * [Types](LanguageFeatures#types)
 * [Annotations](LanguageFeatures#annotations)
 
@@ -255,7 +255,6 @@ in an iterator).
 ### Examples
 
 ```javascript
-// --deferred-functions
 // A binary tree class.
 function Tree(left, label, right) {
   this.left = left;
@@ -470,41 +469,18 @@ expect(greeting).to.be.eql('hello world');
 
 ## Promises
 
-Currently we have a version of Promises which needs to be documented better here.
+We have a polyfill of Promises. It is used by the [module loader](LanguageFeatures#modules) and the [async functions](LanguageFeatures#async-functions).
 
-```javascript
-function awaitTimeout(ms) {
+```js
+function timeout(ms) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 }
-
-function awaitOutput() {
-  console.log( "Ready to await." );
-  await awaitTimeout(1000);
-  console.log( "Await finished." );
-}
-
-awaitOutput();
+timeout(100).then(() => {
+  console.log('done');
+});
 ```
-
-Deferred functions allow you to write asynchronous non-blocking code without writing
-callback functions, which don't compose well. With deferred functions, you can use
-JavaScript control flow constructs that you're used to, inline with the rest of your code.
-
-```javascript
-function deferredAnimate(element) {
-    for (var i = 0; i < 100; ++i) {
-        element.style.left = i;
-        await deferredTimeout(20);
-    }
-};
-
-deferredAnimate(document.getElementById('box'));
-```
-
-Deferred functions use await expressions to suspend execution and return an object that
-represents the continuation of the function.
 
 **ES6 Spec:** [Promises](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-promise-objects)
 
@@ -548,35 +524,38 @@ object[s] = 42;
 expect(object[s]).to.be.eql(42);
 ```
 
-## Deferred Functions (Experimental)
+## Async Functions (Experimental)
+
+Async functions allow you to write asynchronous non-blocking code without writing
+callback functions, which don't compose well. With async functions, you can use
+JavaScript control flow constructs that you're used to, inline with the rest of your code.
+
+An async function can contain await expressions. The operand of the await expression is
+treated as [Promise](LanguageFeatures#promises) and when the promise is fulfilled the
+execution continues.
+
 ### Examples
 
 ```javascript
-function asyncValue(value) {
-  if (true)
-    return value;
-  await asyncYield();
-}
-
-function asyncYield() {
-  return asyncTimeout(0);
-}
-
-function asyncTimeout(ms) {
+function timeout(ms) {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 }
 
-(function() {
-  var value;
-  await value = asyncValue(42);
+async function asyncValue(value) {
+  await timeout(50);
+  return value;
+}
+
+(async function() {
+  var value = await asyncValue(42);
   assert.equal(42, value);
   done();
 })();
 ```
 
-**Offical Strawman:** [Deferred Functions](http://wiki.ecmascript.org/doku.php?id=strawman:deferred_functions)
+**ES7 Proposal:** [Async Functions](https://github.com/lukehoban/ecmascript-asyncawait)
 
 ## Types (Experimental)
 ### Examples
