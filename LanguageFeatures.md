@@ -127,8 +127,7 @@ document.body.appendChild(button);
 ```js
 var x = 0;
 var obj = {
-  // Ignore the ` they are just to make github markdown to behave
-  // `[x`]: 'hello'
+  // [x]: 'hello'
   [x]: 'hello'
 };
 expect(obj[0]).to.be.eql('hello');
