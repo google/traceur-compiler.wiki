@@ -127,8 +127,7 @@ document.body.appendChild(button);
 ```js
 var x = 0;
 var obj = {
-  // [x]: 'hello'
-  [x]: 'hello'
+  [x] : 'hello'
 };
 expect(obj[0]).to.be.eql('hello');
 ```
