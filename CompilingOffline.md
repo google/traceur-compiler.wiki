@@ -43,3 +43,26 @@ We can test the `greeter.js` we just compiled with a minimal HTML page like:
   </body>
 </html>
 ```
+
+# NodeJS API
+
+The NodeJS API for compiling is the following:
+
+```javascript
+var traceur = require('traceur');
+var fs = require('fs');
+
+var contents = fs.readFileSync('es6-file.js').toString();
+
+var result = traceur.compile(contents, {
+  filename: 'es6-file.js',
+  sourceMap: true,
+  // etc other Traceur options
+  modules: 'commonjs'
+});
+
+if (result.error)
+  throw result.error;
+fs.writeFileSync('out.js', result.js);
+fs.writeFileSync('out.js.map', result.sourceMap);
+```
