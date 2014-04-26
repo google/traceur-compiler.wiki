@@ -2,18 +2,30 @@ Various options control which EcmaScript features are allowed in the source and 
 
 The command line supports these options by using `--optionName`, as well as a few more options:
 ```
-Usage: traceur [options] [files]
+  Usage: traceur [options] [files]
 
   Options:
 
-    -h, --help      output usage information
-    --out <FILE>    Compile all input files into a single file
-    --sourcemap     Generate source maps
-    --longhelp      Show all known options
-    --experimental  Turns on all experimental features
+    -h, --help              output usage information
+    --out <FILE>            Compile all input files into a single file
+    --dir <INDIR> <OUTDIR>  Compile an input directory of modules into an output directory
+    --sourcemap             Generate source maps
+    --longhelp              Show all known options
+    -v, --version           Show version and exit
+    --experimental          Turns on all experimental features
+    --script <fileName>     Parse as Script (must precede modules)
 
   Examples:
 
     $ traceur a.js [args]
     $ traceur --out compiled.js b.js c.js
+    $ traceur --dir indir outdir
 ```
+
+## Options for Modules
+The default option is 'register'.
+* modules='amd': each input module creates an output file in AMD format?
+* modules='commonjs': each input module creates an output file in ?
+* modules='instantiate': for systemjs bundling.
+* modules='inline': All dependencies of the root modules and/or scripts are compiled into a long script that creates modules upon execution then runs the dependents.
+* modules='register': All dependencies of the root modules and/or scripts are compiled in to functions that register the modules then execute any scripts.
