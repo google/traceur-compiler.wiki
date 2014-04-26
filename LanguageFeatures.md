@@ -368,7 +368,7 @@ expect(octal).to.be.eql([0, 1, 8, 63]);
 **ES6 Spec:** [Numeric Literals](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-additional-syntax-numeric-literals)
 
 ## Property Method Assignment
-Did you ever end up staring at code looking like this wondering where the syntax error was?
+Method syntax is supported in object initializers, for example see `toString()`:
 
 ```js
 var object = {
