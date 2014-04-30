@@ -24,7 +24,7 @@ The command line supports these options by using `--optionName`, as well as a fe
 
 ## Options for Modules
 The default option is 'register'.
-* modules='amd': each input module creates an output file in AMD format?
+* modules='amd': each input module creates an output file in AMD format.  eg `traceur --dir src/util test-amd --modules=amd`
 * modules='commonjs': each input module creates an output file in ?
 * modules='instantiate': for systemjs bundling.
 * modules='inline': All dependencies of the root modules and/or scripts are compiled into a long script that creates modules upon execution then runs the dependents.
