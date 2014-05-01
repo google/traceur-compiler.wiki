@@ -29,4 +29,4 @@ BBB
 
 ```
 
-Note: The `endsWith` method gets injected into `String.prototype` with `require('traceuer')`.
+Note: The `endsWith` method gets injected into `String.prototype` with `require('traceur')`.
