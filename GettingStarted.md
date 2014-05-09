@@ -36,6 +36,7 @@ The goal is to have that ```<h1>``` include our generated message when the page 
 <html>
   ...
   <body>
+    <h1 id="message"></h1>
     <script src="https://traceur-compiler.googlecode.com/git/bin/traceur.js" 
         type="text/javascript"></script>
     <script src="https://traceur-compiler.googlecode.com/git/src/bootstrap.js"
