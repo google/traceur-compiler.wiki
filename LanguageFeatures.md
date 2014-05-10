@@ -35,7 +35,7 @@ All these features are either part of the official ECMAScript Harmony [draft](ht
 ### Examples
 
 ```js
-var array = [for (x of [0, 1, 2]) for (y of [0, 1, 2]) x + '' + y];
+var array = [x + '' + y for (x of [0, 1, 2]) for (y of [0, 1, 2])];
 expect(array).to.be.eql([
   '00', '01', '02', '10', '11', '12', '20', '21', '22'
 ]);
