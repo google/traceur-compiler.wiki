@@ -31,18 +31,18 @@ The build requires Node.js and `npm install`. We use `node_modules/traceur`, our
 
 ## Running the Tests
 
-Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of Traceur code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to. Our tests are based on [mocha](http://visionmedia.github.io/mocha/)
+Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of ES6 code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to. Our tests are based on [mocha](http://visionmedia.github.io/mocha/)
 
-The feature tests are likely the most interesting. They show what kinds of extensions to JavaScript we're support, both what they look like and how they behave. If you want a quick introduction to what kinds of stuff we're trying, hunt through the `feature/` directory and see.
+The feature tests are likely the most interesting. They show what kinds of extensions to JavaScript we support, both what they look like and how they behave. If you want a quick introduction to what kinds of stuff Traceur supports, hunt through the `feature/` directory and see.
 
 We have two ways to run the tests: 
 
 1. `make test` runs tests via node on the command line.  To run part of the suite for debugging, use the pattern `make test/unit/%-run` where `%` matches one of the unit test file name, eg `make test/unit/codegeneration/HoistVariablesTransformer.js-run`.
 1. open `runner.html` in a web browser. Run `node expressServer.js` from `./http`, then open [http://localhost:8090/test/runner.html](http://localhost:8090/test/runner.html). (See below to allow `file://` access). To run part of the suite, click on the arrow-circle thing on the right side of the page. 
 
-The node tests are 10x faster; the browser test are easier to debug browser devtools.
+The node tests are 10x faster; the browser test are easier to debug because you can use the browser devtools.
 
-In addition to these tests, traceur is a self-compiling compiler. The previous version of traceur in npm is used to compile traceur first, then the result is used on the source again. The second pass may result in errors that, occasionally, cannot be solved without splitting the patch into two parts.
+In addition to these tests, Traceur is a self-compiling compiler. The previous version of traceur in npm is used to compile Traceur first, then the result is used on the source again. The second pass may result in errors that, occasionally, cannot be solved without splitting the patch into two parts.
 
 ### Allowing File Access
 
