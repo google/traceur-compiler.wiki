@@ -31,36 +31,18 @@ The build requires Node.js and `npm install`. We use `node_modules/traceur`, our
 
 ## Running the Tests
 
-Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of Traceur code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to.
+Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of Traceur code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to. Our tests are based on [mocha](http://visionmedia.github.io/mocha/)
 
 The feature tests are likely the most interesting. They show what kinds of extensions to JavaScript we're support, both what they look like and how they behave. If you want a quick introduction to what kinds of stuff we're trying, hunt through the `feature/` directory and see.
 
-We have two ways to run the tests: using node on the command line and in the browser. The node tests are 10x faster; the browser test are easier to debug.
+We have two ways to run the tests: 
 
-In addition to these tests, traceur is a self-compiling compiler. Changes to fundamental aspects, like the class system or modules, may break the compiler. In these cases, running the build twice will verify that the self-hosting is still operational. The first 'make force' rebuilds the compiler and the second 'make force' uses that result on the compiler again. Since failure results in a broken system, you need to use 'make clean' to recover, it pulls the compiler from the previous commit (which you tested right ;-).
+1. `make test` runs tests via node on the command line.  To run part of the suite for debugging, use the pattern `make test/unit/%-run` where `%` matches one of the unit test file name, eg `make test/unit/codegeneration/HoistVariablesTransformer.js-run`.
+1. open `runner.html` in a web browser. Run `node expressServer.js` from `./http`, then open [http://localhost:8090/test/runner.html](http://localhost:8090/test/runner.html). (See below to allow `file://` access). To run part of the suite, click on the arrow-circle thing on the right side of the page. 
 
-## From the Command Line
+The node tests are 10x faster; the browser test are easier to debug browser devtools.
 
-```sh
-$ make test
-```
-
-This uses [mocha](http://visionmedia.github.io/mocha/) to run the feature tests and unit tests under Node.js.
-
-## From a Browser
-
-The tests uses XHR to load resources so you either need to run a local web server or configure your browser
-to allow access to local files.
-
-### Local web server
-
-There are bunch of simple web servers out there. Since we already depend on Node.js you can install the npm package [http-server](https://npmjs.org/package/http-server) by doing `npm install -g http-server`. Once installed, run the following command from the root directory of traceur and navigate to :
-
-```sh
-$ http-server
-```
-
-and navigate to [http://localhost:8080/test/runner.html](http://localhost:8080/test/runner.html) in your browser.
+In addition to these tests, traceur is a self-compiling compiler. The previous version of traceur in npm is used to compile traceur first, then the result is used on the source again. The second pass may result in errors that, occasionally, cannot be solved without splitting the patch into two parts.
 
 ### Allowing File Access
 
@@ -82,12 +64,4 @@ To run this in Firefox you need to change a preference so that the scripts can l
   # Navigate to `about:config`. (Accept the warning if shown.)
   # In the "Filter" box, enter: `security.fileuri.strict_origin_policy` and hit enter.
   # If it's value is currently `true`, double-click the result line to toggle it to `false`.
-```
-
-#### Running the Tests in the Browser
-
-Now that you've got your browser loosened up, open a test page. To run the unit tests and feature tests, open:
-
-```
-test/runner.html
 ```
