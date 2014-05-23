@@ -100,6 +100,8 @@ var myMonster = new Monster(5,1, 'arrrg');
 expect(myMonster.health).to.be.eql(100);
 expect(myMonster.isAlive).to.be.eql(true);
 expect(myMonster.x).to.be.eql(5);
+myMonster.health = 10;
+expect(myMonster.health).to.be.eql(10);
 expect(myMonster.name).to.be.eql('arrrg');
 ```
 
