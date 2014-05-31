@@ -156,7 +156,7 @@ Destructuring assignment is a nice way to assign or initialize several variables
 ### Examples
 
 ```js
-var [a, [b], c, d] = ['hello', [', ', 'junk'], ['world']];
+var [a, [b], [c], d] = ['hello', [', ', 'junk'], ['world']];
 expect(a + b + c).to.be.eql('hello, world');
 ```
 
