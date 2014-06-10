@@ -407,7 +407,7 @@ expect(getPoint()).to.be.eql({
 
 ## Rest Parameters
 Rest parameters allows your functions to have variable number of arguments without using the `arguments` object.
-The rest parameter is an instance of `Array` so all the array methods just works.
+The rest parameter is an instance of `Array` so all the array methods just work.
 
 ### Examples
 
