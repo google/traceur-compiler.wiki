@@ -19,7 +19,7 @@ First, let's build the skeleton of a page:
 <!DOCTYPE html>
 <html> 
   <head>
-    <title>Hello, Mohammed!</title>
+    <title>Hello World!</title>
   </head> 
   <body>
     <h1 id="message"></h1>
