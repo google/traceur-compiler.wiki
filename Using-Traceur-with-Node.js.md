@@ -8,10 +8,10 @@ Below is a more complete example:
 
 ```js
 // test.js
-import {configFile} from './resources/b'; // use import for ES6 modules
-var fs = require('fs');                   // use require for non-ES6 Node modules
+import {configFile} from './resources/b';  // use import for ES6 modules
+var {readFileSync} = require('fs');  // use require for non-ES6 Node modules
 
-console.log(fs.readFileSync(configFile, 'utf-8'));
+console.log(readFileSync(configFile, 'utf-8'));
 ```
 
 ```js
