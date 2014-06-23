@@ -31,7 +31,7 @@ require('./test');
 
 ```sh
 $ node bootstrap.js
-BBB
+{"contentsOf":"configFile"}
 ```
 
 Note: The `endsWith` method gets injected into `String.prototype` with `require('traceur')`.
