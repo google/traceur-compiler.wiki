@@ -14,7 +14,7 @@ This is the list of features that are turned on by default.
 * [Modules](LanguageFeatures#modules)
 * [Numeric Literals](LanguageFeatures#numeric-literals)
 * [Property Method Assignment](LanguageFeatures#property-method-assignment)
-* [Object Initializer Shorthand](LanguageFeatures#object-initialiser-shorthand)
+* [Object Initializer Shorthand](LanguageFeatures#object-initializer-shorthand)
 * [Rest Parameters](LanguageFeatures#rest-parameters)
 * [Spread](LanguageFeatures#spread)
 * [Template Literals](LanguageFeatures#template-literals)
