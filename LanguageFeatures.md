@@ -20,15 +20,16 @@ This is the list of features that are turned on by default.
 * [Template Literals](LanguageFeatures#template-literals)
 * [Promises](LanguageFeatures#promises)
 
+All these features are either part of the official ECMAScript Harmony [draft](http://people.mozilla.org/~jorendorff/es6-draft.html) or [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:proposals) unless otherwise noted.
+
 And these are only experimental and need to be turned on manually:
 
-* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental)
-* [Symbols](LanguageFeatures#symbols-experimental)
-* [Async Functions](LanguageFeatures#async-functions-experimental)
-* [Types](LanguageFeatures#types-experimental)
-* [Annotations](LanguageFeatures#annotations-experimental)
+* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental) (ES6 but impacts performance, see #6)
+* [Symbols](LanguageFeatures#symbols-experimental) (ES6, but performance?)
+* [Async Functions](LanguageFeatures#async-functions-experimental) (ES7)
+* [Types](LanguageFeatures#types-experimental) (Not part of ES)
+* [Annotations](LanguageFeatures#annotations-experimental) (Not part of ES)
 
-All these features are either part of the official ECMAScript Harmony [draft](http://people.mozilla.org/~jorendorff/es6-draft.html) or [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:proposals) unless otherwise noted.
 
 ## Array Comprehension
 
