@@ -16,7 +16,7 @@ console.log(readFileSync(configFile, 'utf-8'));
 
 ```js
 // resources/b.js
-export var configFile = 'config.json';
+export var configFile = 'package.json';
 ```
 
 ```js
