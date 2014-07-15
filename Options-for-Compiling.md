@@ -9,7 +9,7 @@ The command line supports these options by using `--optionName`, as well as a fe
     -h, --help              output usage information
     --out <FILE>            Compile all input files into a single file
     --dir <INDIR> <OUTDIR>  Compile an input directory of modules into an output directory
-    --sourcemap             Generate source maps
+    --source-maps           Generate source maps
     --longhelp              Show all known options
     -v, --version           Show version and exit
     --experimental          Turns on all experimental features
