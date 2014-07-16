@@ -550,7 +550,7 @@ async function asyncValue(value) {
 }
 
 (async function() {
-  var value = await asyncValue(42).catch(console.error.bind(console));;
+  var value = await asyncValue(42).catch(console.error.bind(console));
   assert.equal(42, value);
   done();
 })();
