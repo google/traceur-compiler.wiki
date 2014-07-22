@@ -56,7 +56,7 @@ var contents = fs.readFileSync('es6-file.js').toString();
 
 var result = traceur.compile(contents, {
   filename: 'es6-file.js',
-  sourceMap: true,
+  sourceMaps: true,
   // etc other Traceur options
   modules: 'commonjs'
 });
@@ -64,5 +64,5 @@ var result = traceur.compile(contents, {
 if (result.error)
   throw result.error;
 fs.writeFileSync('out.js', result.js);
-fs.writeFileSync('out.js.map', result.sourceMap);
+fs.writeFileSync('out.js.map', result.generatedSourceMap);
 ```
