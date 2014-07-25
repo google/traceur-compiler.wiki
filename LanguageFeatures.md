@@ -52,8 +52,10 @@ var square = (x) => {
   return x * x;
 };
 var square2 = x => x * x;
+var objectify = x => ({ value: x }); // Immediate return of an object literal must be wrapped in parentheses
 expect(square(4)).to.be.eql(16);
 expect(square2(4)).to.be.eql(16);
+expect(objectify(1)).to.be.eql({ value: 1 });
 ````
 
 **ES6 Spec:** [Arrow Functions](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-arrow-function-definitions)
