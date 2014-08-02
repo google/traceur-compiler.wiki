@@ -44,6 +44,12 @@ The node tests are 10x faster; the browser test are easier to debug because you 
 
 In addition to these tests, Traceur is a self-compiling compiler. The previous version of traceur in npm is used to compile Traceur first, then the result is used on the source again. The second pass may result in errors that, occasionally, cannot be solved without splitting the patch into two parts.
 
+### Running specific tests from the command line
+
+    make bin/traceur.js && node_modules/.bin/mocha --ignore-leaks --ui tdd --require test/node-env.js --grep Spread test/node-feature-test.js
+
+And s/"Spread"/whatever-you-want-to-test/
+
 ### Allowing File Access
 
 Since the test scripts access other local files, you'll need to tweak your browser a bit to tell it you want to allow that before you can run the tests in a browser:
