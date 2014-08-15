@@ -1,4 +1,4 @@
-Various options control which EcmaScript features are allowed in the source and what kind of output will be generated.  The compile options are enumerated in [options.js](https://github.com/google/traceur-compiler/blob/master/src/options.js#L245).  You can experiment with the options in the [REPL page] (http://traceur-compiler.googlecode.com/git/demo/repl.html) using the Options control in the upper right corner.
+Various options control which EcmaScript features are allowed in the source and what kind of output will be generated.  The compile options are enumerated in [Options.js](https://github.com/google/traceur-compiler/blob/master/src/Options.js#L25).  You can experiment with the options in the [REPL page] (http://traceur-compiler.googlecode.com/git/demo/repl.html) using the Options control in the upper right corner.
 
 The command line supports these options by using `--optionName`, as well as a few more options:
 ```
