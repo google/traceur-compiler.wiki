@@ -22,6 +22,8 @@ The command line supports these options by using `--optionName`, as well as a fe
     $ traceur --dir indir outdir
 ```
 
+The `[files]` arguments should just be the 'root' modules, traceur will pull the rest. So for example if `A.js` requires `B.js` requires `C.js`, only list `A.js` on the command line.
+
 ## Options for Modules
 The default option is 'register'.
 * modules='amd': each input module creates an output file in AMD format.  eg `traceur --dir src/util test-amd/ --modules=amd`
