@@ -2,7 +2,6 @@
 
 This is the list of features that are turned on by default.
 
-* [Array Comprehension](LanguageFeatures#array-comprehension)
 * [Arrow Functions](LanguageFeatures#arrow-functions)
 * [Classes](LanguageFeatures#classes)
 * [Computed Property Names](LanguageFeatures#computed-property-names)
@@ -21,6 +20,10 @@ This is the list of features that are turned on by default.
 * [Promises](LanguageFeatures#promises)
 
 All these features are either part of the official ECMAScript Harmony [draft](http://people.mozilla.org/~jorendorff/es6-draft.html) or [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:proposals) unless otherwise noted.
+
+This is not turned on by default but is considered safe:
+
+* [Array Comprehension](LanguageFeatures#array-comprehension)
 
 And these are only experimental and need to be turned on manually:
 
