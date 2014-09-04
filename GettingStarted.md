@@ -64,6 +64,15 @@ The goal is to have that ```<h1>``` include our generated message when the page 
 
 The first file included above is the traceur compiler; next comes a small file of JS to apply the compiler to the Web page. In the third script tag, the `traceur.options.experimental` attribute is set to `true`, so we can use the experimental features of ES6. In the fourth `script` tag we're using a couple of ES6 features that vanilla ECMAscript doesn't support: classes, and ```let``` for block scoped variables. Notice that this script tag is using ```"module"``` as its type instead of the usual ```"text/javascript"```: that's how `bootstrap.js` knows to compile the ES6 source into ES5 and insert the ES5 back in the page. When the page loads, it finds all of the ```<script type="module">``` tags, compiles their contents down to vanilla Javascript and then has the browser evaluate it.
 
+# Trying It On Your Machine (Building Traceur)
+
+To get the example up and running locally, you must build `bin/traceur.js`.  After cloning the repository, from the repository directory: 
+
+1. `npm install`
+2. `make`
+
+You should now have a `bin` directory with `traceur.js` in it.  Test that it worked by opening `example/hello.html` in your web browser.
+
 # Using It On Your Own Pages
 
 The example here is pointing directly to ```traceur.js``` and ```bootstrap.js``` on the code repo here. That works, but you may want to pull those down and host them yourself.
