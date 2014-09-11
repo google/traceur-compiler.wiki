@@ -55,7 +55,7 @@ var fs = require('fs');
 var contents = fs.readFileSync('es6-file.js').toString();
 
 // Create a compiler with your options
-var compiler = traceurAPI.NodeCompiler({
+var compiler = new traceurAPI.NodeCompiler({
   filename: 'es6-file.js',
   sourceMaps: true,
   // etc other Traceur options
