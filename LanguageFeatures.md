@@ -3,6 +3,7 @@
 This is the list of features that are turned on by default.
 
 * [Arrow Functions](LanguageFeatures#arrow-functions)
+* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental)
 * [Classes](LanguageFeatures#classes)
 * [Computed Property Names](LanguageFeatures#computed-property-names)
 * [Default Parameters](LanguageFeatures#default-parameters)
@@ -27,7 +28,6 @@ This is not turned on by default but is considered safe:
 
 And these are only experimental and need to be turned on manually:
 
-* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental) (ES6 but impacts performance, see #6)
 * [Symbols](LanguageFeatures#symbols-experimental) (ES6, but performance?)
 * [Async Functions](LanguageFeatures#async-functions-experimental) (ES7)
 * [Types](LanguageFeatures#types-experimental) (Not part of ES)
@@ -62,6 +62,36 @@ expect(objectify(1)).to.be.eql({ value: 1 });
 ````
 
 **ES6 Spec:** [Arrow Functions](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-arrow-function-definitions)
+
+
+## Block Scoped Binding
+Block scoped bindings provide scopes other than the function and top level scope. This
+ensures your variables don't leak out of the scope they're defined:
+
+### Examples
+
+```javascript
+{
+  const tmp = a;
+  a = b;
+  b = tmp;
+}
+alert(tmp); // error: 'tmp' is not defined.
+```
+
+It's also useful for capturing variables in a loop:
+
+```javascript
+let funcs = [];
+for (let i of [4,5,6]) {
+  funcs.push(function() { return i; });
+}
+for (var func of funcs) {
+  console.log(func()); // 4, 5, 6
+}
+```
+
+**ES6 Spec:** [Let and Const Declarations](https://people.mozilla.org/~jorendorff/es6-draft.html#sec-let-and-const-declarations)
 
 ## Classes
 
@@ -135,7 +165,7 @@ document.body.appendChild(button);
 ```js
 var x = 0;
 var obj = {
-  [x] : 'hello'
+  [x]: 'hello'
 };
 expect(obj[0]).to.be.eql('hello');
 ```
@@ -489,35 +519,6 @@ timeout(100).then(() => {
 ```
 
 **ES6 Spec:** [Promises](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-promise-objects)
-
-## Block Scoped Binding (Experimental)
-Block scoped bindings provide scopes other than the function and top level scope. This
-ensures your variables don't leak out of the scope they're defined:
-
-### Examples
-
-```javascript
-// --block-binding
-{
-  const tmp = a;
-  a = b;
-  b = tmp;
-}
-alert(tmp); // error: 'tmp' is not defined.
-```
-
-It's also useful for capturing variables in a loop:
-
-```javascript
-// --block-binding
-let funcs = [];
-for (let i of [4,5,6]) {
-  funcs.push(function() { return i; });
-}
-for (var func of funcs) {
-  console.log(func()); // 4, 5, 6
-}
-```
 
 ## Symbols (Experimental)
 ### Examples
