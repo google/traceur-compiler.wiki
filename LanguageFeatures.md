@@ -3,7 +3,7 @@
 This is the list of features that are turned on by default.
 
 * [Arrow Functions](LanguageFeatures#arrow-functions)
-* [Block Scoped Binding](LanguageFeatures#block-scoped-binding-experimental)
+* [Block Scoped Binding](LanguageFeatures#block-scoped-binding)
 * [Classes](LanguageFeatures#classes)
 * [Computed Property Names](LanguageFeatures#computed-property-names)
 * [Default Parameters](LanguageFeatures#default-parameters)
