@@ -4,4 +4,4 @@ The [build rule](POLYFILL_SRC) for creating `bin/traceur-runtime.js` depends on 
 
 To create your own duplicate the build rule. Changing the existing build rule or variables might lead to compilation errors since Traceur itself depends on these features to compile your source.
 
-Note that the runtime you create can fail with any Traceur update. It would be prudent to have a test procedure you can use to verify your custom runtime with eace Traceur update.
+Note that the runtime you create can fail with any Traceur update. It would be prudent to have a test procedure you can use to verify your custom runtime with each Traceur update.
