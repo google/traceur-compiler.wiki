@@ -23,23 +23,25 @@ The NodeJS API for compiling is the following:
 var traceurAPI = require('../src/node/api.js');
 var fs = require('fs');
 
-var contents = fs.readFileSync('es6-file.js').toString();
+var srcPath = 'es6-file.js';
+var destPath = 'out.js';
+
+var contents = fs.readFileSync(srcPath).toString();
 
 // Create a compiler with your options
 var compiler = new traceurAPI.NodeCompiler({
-  filename: 'es6-file.js',
   sourceMaps: true,
   // etc other Traceur options
   modules: 'commonjs'
 });
 
 // Transcode some source.
-var compiled = compiler.compile(contents); 
+var compiled = compiler.compile(contents, srcPath, destPath); 
 // Retrieve the sourcemap.
 var sourceMap = compiler.getSourceMap();
 
-fs.writeFileSync('out.js', compiled);
-fs.writeFileSync('out.js.map', sourceMap);
+fs.writeFileSync(destPath, compiled);
+fs.writeFileSync(destPath + '.map', sourceMap);
 ```
 
 The `NodeCompiler` also has `compileSingleFile(inputFilePath, outputFilePath, errBack)`.
