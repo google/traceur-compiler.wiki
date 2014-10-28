@@ -229,7 +229,7 @@ expect(res).to.be.eql([1, 4, 9]);
 
 You can also create your own iterable objects. Normally this is done via the `yield`
 keyword (discussed below in [Generators](#Generators) but it could be done explicitly by
-returning an object that has `Symbol.iterator`:
+returning an object that has `Symbol.iterator`):
 
 ```js
 function iterateElements(array) {
