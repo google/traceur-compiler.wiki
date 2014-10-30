@@ -1,26 +1,16 @@
-How to translate output source coordinates to input source coordinates 
+How to translate output source coordinates to input source coordinates for debugging.
 
 ## Introduction
 
-Traceur compiles futuristic ECMAScript into JavaScript that can run in today's browsers. A **Source Map** relates the low-level output to the original source.  Runtime error messages in the low-level code and  debugging tools running on the generated source can use the source map information to convert their output to reference the original source.
+Traceur compiles futuristic ECMAScript into JavaScript that can run today. A **Sourcemap** relates the  output JavaScript to the original source.  Runtime error messages in the low-level code and  debugging tools running on the generated source can use the source map information to convert their output to reference the original source.  For more information see http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/
 
-Traceur uses Mozilla's source map implementation, https://github.com/mozilla/source-map 
+The runtime and development tools obtain the sourcemap by reading a comment at the end of the compiled code. The comment has the form `//# sourceMapingURL=<URL>`. Sourcemaps can be stored in files separate from the output (URL is file name), appended to the output (URL is `data:` encoding the content), or in memory (URL is filename).
+
+To generate sourcemaps when compiling into files, set the command line option `--source-maps [file|inline]    `. With `--source-maps=file`, every output file ending in `.js` will have a sourcemap file ending in `.map`; with `source-maps=inline', every output file ending in `.js` will end with a comment containing the sourcemap encoded in a `data:` URL.
+
+To generate sourcemaps when compiling or loading dynamically, either via the API or via `System.import()`, use the `sourceMaps` option set to `'inline'` or `'file'` (`'inline` will normally be used).
 
 ## Details
 
-To generate a source map, create and pass a `SourceMapGenerator` on the `options` object to a `Writer` such as the `ProjectWriter`. Then call `write()` to convert the `ParseTree` to generated source code. After the call, the `options` object will have a `sourceMap` property.
+Traceur uses Mozilla's source map implementation, https://github.com/mozilla/source-map.
 
-Traceur's repl demo gives an example of generating source maps:
-
-```js
-      var options;
-      if (traceur.options.sourceMaps) {
-        var config = {file: 'traceured.js'};
-        var sourceMapGenerator = new SourceMapGenerator(config);
-        options = {sourceMapGenerator: sourceMapGenerator};
-      } 
-
-      var source = output.textContent = ProjectWriter.write(res, options);
-```
-
-To use the source map in, for example, Chrome devtools, you must embed the Traceur compiler in a Web Server and serve the source map at a URL you assign to a `X-SourceMap` header when you serve the source.
