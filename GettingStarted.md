@@ -49,7 +49,7 @@ The goal is to have that ```<h1>``` include our generated message when the page 
         }
 
         greet() {
-          var element = document.querySelector('#message');
+          let element = document.querySelector('#message');
           element.innerHTML = this.message;
         }
       };
