@@ -77,6 +77,6 @@ You should now have a `bin` directory with `traceur.js` in it.  Test that it wor
 
 The example here is pointing directly to ```traceur.js``` and ```bootstrap.js``` on the code repo here. That works, but you may want to pull those down and host them yourself.
 
-To go beyond simple demo pages, you can [compile multiple ES6 sources into a single ES5 file "offline"](https://github.com/google/traceur-compiler/wiki/CompilingOffline) and include the result in a Web page for faster loading.
+To go beyond simple demo pages, you can [compile multiple ES6 sources into a single ES5 file "offline"](https://github.com/google/traceur-compiler/wiki/Compiling-Offline) and include the result in a Web page for faster loading.
 
 If you run into any problems, please [let us know](http://groups.google.com/group/traceur-compiler-discuss).
