@@ -5,7 +5,7 @@ Traceur is a compiler that takes ECMAScript Edition 6 (ES6) (including classes, 
 You can try Traceur in several ways:
 * Typing or pasting ES6 code into the [Read-eval-print-loop](http://google.github.io/traceur-compiler/demo/repl.html) page.
 * Include Traceur in a Web page and compile ES6 script content on the fly (see below)
-* Use `node` to [compile ES6 to ES5 offline](https://github.com/google/traceur-compiler/wiki/CompilingOffline) and include the result in Web pages or just run the result in `node`.
+* Use `node` to [compile ES6 to ES5 offline](https://github.com/google/traceur-compiler/wiki/Compiling-Offline) and include the result in Web pages or just run the result in `node`.
 
 Traceur itself is written in ES6, compiled to ES5: read the Traceur source to see how dramatically ES6 changes how JavaScript can be developed.
 
