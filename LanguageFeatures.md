@@ -121,8 +121,7 @@ class Monster extends Character {
 
   attack(character) {
     super.attack(character);
-    // Can also be written as:
-    // super(character);
+    this.health_ += 10;
   }
 
   get isAlive() { return this.health_ > 0; }
