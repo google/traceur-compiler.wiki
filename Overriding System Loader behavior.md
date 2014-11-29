@@ -3,7 +3,7 @@ To supply new functions for `System` functions, extend `TraceurLoader` and overr
 For example, you might do something like
 ```js
 import {webLoader} from './webLoader';
-class MyLoader extends TracuerLoader {
+class MyLoader extends TraceurLoader {
   constructor() {
      super(webLoader, window.location.href);
   }
