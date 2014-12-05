@@ -39,7 +39,7 @@ The feature tests are likely the most interesting. They show what kinds of exten
 We have two ways to run the tests: 
 
 1. `make test` runs tests via node on the command line.  To run part of the suite for debugging, use the pattern `make test/unit/%-run` where `%` matches one of the unit test file name, eg `make test/unit/codegeneration/HoistVariablesTransformer.js-run`.
-1. open `runner.html` in a web browser. Run `node expressServer.js` from `./http`, then open [http://localhost:8090/test/runner.html](http://localhost:8090/test/runner.html). (See below to allow `file://` access). To run part of the suite, click on the arrow-circle thing on the right side of the page. 
+1. open `testRunner.html` in a web browser. Run `node expressServer.js` from `./http`, then open [http://localhost:8090/testRunner.html](http://localhost:8090/testRunner.html). (See below to allow `file://` access). To run part of the suite, click on the arrow-circle thing on the right side of the page. 
 
 The node tests are 10x faster; the browser test are easier to debug because you can use the browser devtools.
 
