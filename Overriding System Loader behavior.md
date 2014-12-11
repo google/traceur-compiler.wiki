@@ -15,3 +15,6 @@ class MyLoader extends TraceurLoader {
 
 System = new MyLoader();
 ```
+
+
+See also http://wiki.ecmascript.org/doku.php?id=harmony:module_loaders
