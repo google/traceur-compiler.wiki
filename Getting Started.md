@@ -71,7 +71,7 @@ To get the example up and running locally, you must build `bin/traceur.js`.  Aft
 1. `npm install`
 2. `make`
 
-You should now have a `bin` directory with `traceur.js` in it.  Test that it worked by opening `example/hello.html` in your web browser.
+You should now have a `bin` directory with `traceur.js` in it.  Test that it worked by opening `example/hello.html` in your web browser and running the test suite with `make test`.  
 
 # Using It On Your Own Pages
 
