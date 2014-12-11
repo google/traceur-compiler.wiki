@@ -12,5 +12,6 @@ class MyLoader extends TraceurLoader {
     return name;
   }
 }
-```
+
 System = new MyLoader();
+```
