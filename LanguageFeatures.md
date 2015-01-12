@@ -9,7 +9,6 @@ This is the list of features that are turned on by default.
 * [Default Parameters](LanguageFeatures#default-parameters)
 * [Destructuring Assignment](LanguageFeatures#destructuring-assignment)
 * [Iterators and For Of](LanguageFeatures#iterators-and-for-of)
-* [Generator Comprehension](LanguageFeatures#generator-comprehension)
 * [Generators](LanguageFeatures#generators)
 * [Modules](LanguageFeatures#modules)
 * [Numeric Literals](LanguageFeatures#numeric-literals)
@@ -22,9 +21,10 @@ This is the list of features that are turned on by default.
 
 All these features are either part of the official ECMAScript Harmony [draft](http://people.mozilla.org/~jorendorff/es6-draft.html) or [proposals](http://wiki.ecmascript.org/doku.php?id=harmony:proposals) unless otherwise noted.
 
-This is not turned on by default but is considered safe:
+These are no longer part of ES6 and not turned on by default but are considered safe:
 
 * [Array Comprehension](LanguageFeatures#array-comprehension)
+* [Generator Comprehension](LanguageFeatures#generator-comprehension)
 
 And these are only experimental and need to be turned on manually:
 
@@ -33,19 +33,6 @@ And these are only experimental and need to be turned on manually:
 * [Types](LanguageFeatures#types-experimental) (Not part of ES)
 * [Annotations](LanguageFeatures#annotations-experimental) (Not part of ES)
 
-
-## Array Comprehension
-
-### Examples
-
-```js
-var array = [for (x of [0, 1, 2]) for (y of [0, 1, 2]) x + '' + y];
-expect(array).to.be.eql([
-  '00', '01', '02', '10', '11', '12', '20', '21', '22'
-]);
-````
-
-**ES6 Spec:** [Array Comprehension](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-array-comprehension)
 
 ## Arrow Functions
 
@@ -264,23 +251,6 @@ for (var a of g) {
 expect(res).to.be.eql([1, 2, 3]);
 ```
 
-## Generator Comprehension
-Lazy computed comprehensions.
-
-### Examples
-
-```js
-var list = [1, 2, 3, 4];
-var res = (for (x of list) x);
-
-var acc = '';
-for (var x of res) {
-  acc += x;
-}
-expect(acc).to.be.eql('1234');
-```
-
-**ES6 Spec:** [Generator Comprehension](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-generator-comprehensions)
 
 ## Generators
 Generators make it easy to create iterators. Instead of tracking state yourself
@@ -518,6 +488,40 @@ timeout(100).then(() => {
 ```
 
 **ES6 Spec:** [Promises](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-promise-objects)
+
+
+## Array Comprehension (Experimental)
+
+### Examples
+
+```js
+var array = [for (x of [0, 1, 2]) for (y of [0, 1, 2]) x + '' + y];
+expect(array).to.be.eql([
+  '00', '01', '02', '10', '11', '12', '20', '21', '22'
+]);
+````
+
+**ES6 Spec:** [Array Comprehension](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-array-comprehension)
+
+
+## Generator Comprehension (Experimental)
+Lazy computed comprehensions.
+
+### Examples
+
+```js
+var list = [1, 2, 3, 4];
+var res = (for (x of list) x);
+
+var acc = '';
+for (var x of res) {
+  acc += x;
+}
+expect(acc).to.be.eql('1234');
+```
+
+**ES6 Spec:** [Generator Comprehension](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-generator-comprehensions)
+
 
 ## Symbols (Experimental)
 ### Examples
