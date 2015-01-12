@@ -23,8 +23,8 @@ All these features are either part of the official ECMAScript Harmony [draft](ht
 
 These are no longer part of ES6 and not turned on by default but are considered safe:
 
-* [Array Comprehension](LanguageFeatures#array-comprehension)
-* [Generator Comprehension](LanguageFeatures#generator-comprehension)
+* [Array Comprehension](LanguageFeatures#array-comprehension-experimental)
+* [Generator Comprehension](LanguageFeatures#generator-comprehension-experimental)
 
 And these are only experimental and need to be turned on manually:
 
