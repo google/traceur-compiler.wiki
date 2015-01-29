@@ -24,6 +24,19 @@ The command line (`./traceur --help` )supports these options by using `--optionN
 
 The `[files]` arguments should just be the 'root' modules, traceur will pull the rest. So for example if `A.js` requires `B.js` requires `C.js`, only list `A.js` on the command line.
 
+## Options in the browser.
+To set options when compiling in the browser, use `metadata.traceurOptions`, eg
+```js
+<script>
+var metadata = {
+  traceurOptions: {
+    experimental: true
+  }
+};
+System.import('./myModule.js', {metadata: metadata}).catch(function(ex) {
+  console.error('Import failed', ex.stack || ex);
+});
+```
 ## Options for Modules
 The default format option is 'register'.
 * modules='amd': each input module creates an output file in AMD format.  eg `traceur --dir src/util test-amd/ --modules=amd`
