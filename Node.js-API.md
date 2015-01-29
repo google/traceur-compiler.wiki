@@ -17,6 +17,6 @@ System.import('./test_module.js', {}).then(function(mod) {
 The NodeJS API for compiling is the following:
 
 ```javascript
-var api = require('../../../src/node/api');
+var api = require('traceur/src/node/api.js');
 var result = api.compile('let a = 1;', {blockBinding: true});
 ```
