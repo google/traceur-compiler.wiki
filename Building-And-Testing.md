@@ -32,7 +32,7 @@ During the first pass of the self-build, the new Traceur code is compiled with o
 
 ## Running the Tests
 
-Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of ES6 code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to. Our tests are based on [mocha](http://visionmedia.github.io/mocha/)
+Traceur has two kinds of tests: *unit tests* validate that various classes within Traceur do what they're supposed to do. *Feature tests* are small standalone chunks of ES6 code. The feature test suite compiles these chunks and runs them, then validates that they do what they're supposed to. Our tests are based on [mocha](http://mochajs.org/)
 
 The feature tests are likely the most interesting. They show what kinds of extensions to JavaScript we support, both what they look like and how they behave. If you want a quick introduction to what kinds of stuff Traceur supports, hunt through the `feature/` directory and see.
 
