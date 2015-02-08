@@ -312,7 +312,7 @@ export var year = 1973;
 
 ```javascript
 // ProfileView.js
-import {firstName, lastName, year} from './Profile';
+import {firstName, lastName, year} from './Profile.js';
 
 function setHeader(element) {
   element.textContent = firstName + ' ' + lastName;
@@ -577,7 +577,7 @@ async function asyncValue(value) {
 
 ```javascript
 // --annotations
-import {Anno} from './resources/setup';
+import {Anno} from './resources/setup.js';
 
 @Anno
 function Simple() {}
