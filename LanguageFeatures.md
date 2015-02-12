@@ -30,6 +30,7 @@ And these are only experimental and need to be turned on manually:
 
 * [Symbols](LanguageFeatures#symbols-experimental) (ES6, but performance?)
 * [Async Functions](LanguageFeatures#async-functions-experimental) (ES7)
+* [Async Generators](LanguageFeatures#async-generators-experimental) (ES7)
 * [Types](LanguageFeatures#types-experimental) (Not part of ES)
 * [Annotations](LanguageFeatures#annotations-experimental) (Not part of ES)
 
@@ -566,6 +567,53 @@ async function asyncValue(value) {
 ```
 
 **ES7 Proposal:** [Async Functions](https://github.com/lukehoban/ecmascript-asyncawait)
+
+## Async Generators (Experimental)
+
+Async generators allow you to write non-blocking code that asynchronously returns multiple values.
+Unlike an async function that eventually resolves to one value, an async generator produces of
+sequence of values much like an iterator. Unlike iterators, however, which are consumed while the
+consuming party is in charge of control, async generators push there values to their consumers, 
+named observers, and remain in charge of control. For the observing part, there is also a language
+construct, the for on loop.
+
+An async generator is a generator that can contain await expressions. As with async functions, the
+operand of the await expression is treated as [Promise](LanguageFeatures#promises) and when the promise
+is fulfilled the execution continues.
+
+### Examples
+
+```javascript
+function timeout(ms) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+async function* asyncStream() {
+  var i = 0;
+  while (true) {
+    await timeout(50);
+    yield i;
+    ++i;
+  }
+}
+
+(async function() {
+  var count = 0;
+  for (value on asyncStream()) {
+    count += value;
+    if (value === 10) {
+      break; // stops the async generator as well
+    }
+  }
+  assert.equal(count, 55); // 55 = 1 + 2 + ... + 10
+  done();
+})();
+```
+
+**ES7 Proposal:** [Async Generators](https://github.com/jhusain/asyncgenerator)
+
 
 ## Types (Experimental)
 ### Examples
