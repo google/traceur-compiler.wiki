@@ -28,6 +28,7 @@ These are no longer part of ES6 and not turned on by default but are considered 
 
 And these are only experimental and need to be turned on manually:
 
+* [Proper Tail Calls](LanguageFeatures#proper-tail-calls-experimental) (ES6, but performance)
 * [Symbols](LanguageFeatures#symbols-experimental) (ES6, but performance?)
 * [Async Functions](LanguageFeatures#async-functions-experimental) (ES7)
 * [Async Generators](LanguageFeatures#async-generators-experimental) (ES7)
@@ -522,6 +523,30 @@ expect(acc).to.be.eql('1234');
 ```
 
 **ES6 Spec:** [Generator Comprehension](http://people.mozilla.org/~jorendorff/es6-draft.html#sec-generator-comprehensions)
+
+
+## Proper Tail Calls (Experimental)
+
+Calls in tail position do not grow the stack. Proper tail calls allow you to write in a functional or
+continuation passing style without having to worry about stack overflows.
+
+### Examples
+
+```javascript
+function g1(n, m) {
+  return n === 0 ? m : g2(n - 1, n + m);
+}
+function g2(n, m) {
+  return n === 0 ? m : g1(n - 1, n + m);
+}
+function f(n) {
+  return g1(n, 0);
+}
+function sum(n) {
+  return n * (n + 1) / 2;
+}
+assert.equal(f(100000), sum(100000));
+```
 
 
 ## Symbols (Experimental)
