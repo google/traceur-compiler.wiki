@@ -24,7 +24,7 @@ Invoke the compiler like so:
   $ ./traceur --out out/greeter.js --script greeter.js
 ```
 
-This will create an `out/` directory containing `greeter.js` which has all ES features compiled to plain ES5 JavaScript.
+This will create an `out/` directory containing `greeter.js` which has all ES6 features compiled to plain ES5 JavaScript.
 
 By default, the input files to the command line compiler are treated as anonymous modules, and thus get wrapped. If you want to treat these files as script (global code) use one or more `--script <filename>` command line flags.
 
