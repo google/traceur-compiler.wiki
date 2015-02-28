@@ -28,9 +28,16 @@ The `[files]` arguments should just be the 'root' modules, traceur will pull the
 To set options when compiling in the browser, use `metadata.traceurOptions`, eg
 ```js
 <script>
+// Set some experimental options
 var metadata = {
   traceurOptions: {
-    experimental: true
+    properTailCalls: true,
+    symbols: true,
+    arrayComprehension: true,
+    asyncFunctions: true,
+    asyncGenerators: exponentiation,
+    forOn: true,
+    generatorComprehension: true
   }
 };
 System.import('./myModule.js', {metadata: metadata}).catch(function(ex) {
