@@ -598,7 +598,7 @@ async function asyncValue(value) {
 Async generators allow you to write non-blocking code that asynchronously returns multiple values.
 Unlike an async function that eventually resolves to one value, an async generator produces of
 sequence of values much like an iterator. Unlike iterators, however, which are consumed while the
-consuming party is in charge of control, async generators push there values to their consumers, 
+consuming party is in charge of control, async generators push their values to their consumers, 
 named observers, and remain in charge of control. For the observing part, there is also a language
 construct, the for on loop.
 
