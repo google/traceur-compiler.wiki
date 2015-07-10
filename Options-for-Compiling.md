@@ -45,11 +45,11 @@ System.import('./myModule.js', {metadata: metadata}).catch(function(ex) {
 });
 ```
 ## Options for Modules
-The default format option is 'register'.
+The default format option is 'bootstrap'.
 * modules='amd': each input module creates an output file in AMD format.  eg `traceur --dir src/util test-amd/ --modules=amd`
 * modules='commonjs': each input module creates an output file in ?
 * modules='instantiate': for systemjs bundling.
 * modules='inline': All dependencies of the root modules and/or scripts are compiled into a long script that creates modules upon execution then runs the dependents.
-* modules='register': All dependencies of the root modules and/or scripts are compiled in to functions that register the modules then execute any scripts.
+* modules='bootstrap': All dependencies of the root modules and/or scripts are compiled in to functions that register the modules then execute any scripts.
 
 The `--moduleName <string>` option allows you to set the `__moduleName` value; use `"+"` on the command line or `true` in code to cause the `__moduleName` to be the input file name. This option is not normally required.
