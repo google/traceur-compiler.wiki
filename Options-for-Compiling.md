@@ -24,9 +24,9 @@ The command line (`./traceur --help` )supports these options by using `--optionN
 
 The `[files]` arguments should just be the 'root' modules, traceur will pull the rest. So for example if `A.js` requires `B.js` requires `C.js`, only list `A.js` on the command line.
 
-## Options in the browser.
-To set options when compiling in the browser, use `metadata.traceurOptions`, eg
-```js
+## Options in the Browser
+To set options when compiling in the browser, use `metadata.traceurOptions`, e.g.:
+```html
 <script>
   // Create the System object
   window.System = new traceur.runtime.BrowserTraceurLoader();
