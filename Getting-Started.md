@@ -61,6 +61,20 @@ The goal is to have that ```<h1>``` include our generated message when the page 
 
 The first file included above is the traceur compiler; next comes a small file of JS to apply the compiler to the Web page. In the third `script` tag we're using ES6 classes feature that vanilla ECMAscript doesn't support. Notice that this script tag is using ```"module"``` as its type instead of the usual ```"text/javascript"```: that's how `bootstrap.js` knows to compile the ES6 source into ES5 and insert the ES5 back in the page. When the page loads, it finds all of the ```<script type="module">``` tags, compiles their contents down to vanilla Javascript and then has the browser evaluate it.
 
+Alternatively, to import your module from a file, use `import`:
+```html
+<script type="module">
+  import './Greeter.js';
+</script>
+```
+or `System.import`:
+```html
+<script>
+  window.System = new traceur.runtime.BrowserTraceurLoader();
+  System.import('./Greeter.js');
+</script>
+```
+
 # Trying It On Your Machine (Building Traceur)
 
 To get the example up and running locally, you must build `bin/traceur.js`.  After cloning the repository, from the repository directory: 
