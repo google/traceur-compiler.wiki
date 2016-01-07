@@ -39,6 +39,7 @@ The goal is to have that ```<h1>``` include our generated message when the page 
     <h1 id="message"></h1>
     <script src="https://google.github.io/traceur-compiler/bin/traceur.js"></script>
     <script src="https://google.github.io/traceur-compiler/src/bootstrap.js"></script>
+    <script src="https://google.github.io/traceur-compiler/bin/BrowserSystem.js"></script>
     <script type="module">
       class Greeter {
         constructor(message) {
