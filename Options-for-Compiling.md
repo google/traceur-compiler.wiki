@@ -54,6 +54,7 @@ The default format option is 'bootstrap'.
 * modules='commonjs': each input module creates an output file in ?
 * modules='instantiate': for systemjs bundling.
 * modules='inline': All dependencies of the root modules and/or scripts are compiled into a long script that creates modules upon execution then runs the dependents.
+    * outputLanguage='es6': Preserve's ES6 formatting during inline. `traceur --modules=inline --outputLanguage=es6 --out ./out/some-lib.js -- ./src/root.js`
 * modules='bootstrap': All dependencies of the root modules and/or scripts are compiled in to functions that register the modules then execute any scripts.
 
 The `--moduleName <string>` option allows you to set the `__moduleName` value; use `"+"` on the command line or `true` in code to cause the `__moduleName` to be the input file name. This option is not normally required.
