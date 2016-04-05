@@ -342,7 +342,7 @@ On the traceur command line you can load them with `Loader.import`:
       var loaderHooks = new LoaderHooks(new traceur.util.ErrorReporter(), './');
       return new traceur.runtime.TraceurLoader(loaderHooks);
     }
-    getLoader().import('../src/traceur.js',
+    getLoader().import('../src/traceur.js').then(
         function(mod) {
           console.log('DONE');
         },
