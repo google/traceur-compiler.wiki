@@ -333,26 +333,18 @@ and the `WebPageTranscoder`:
     // things you want to do with the modules.
   });
 ```
-See for example, [runner.html](https://github.com/google/traceur-compiler/blob/master/test/runner.html#L37).
+See for example, [async.html](https://github.com/google/traceur-compiler/blob/master/demo/async.html).
 
-On the traceur command line you can load them with `Loader.import`:
+To load modules dynamically, use `System.import`.  First build the compiler with `make`, then
 ```javascript
-    function getLoader() {
-      var LoaderHooks = traceur.runtime.LoaderHooks;
-      var loaderHooks = new LoaderHooks(new traceur.util.ErrorReporter(), './');
-      return new traceur.runtime.TraceurLoader(loaderHooks);
-    }
-    getLoader().import('../src/traceur.js').then(
-        function(mod) {
-          console.log('DONE');
-        },
-        function(error) {
-          console.error(error);
-        }
-    );
+<script src="../bin/traceur.js"></script>
+<script src="../bin/BrowserSystem.js"></script>
+...
+System.import('./repl-module.js').catch(function(ex) {
+  console.error('Internal Error ', ex.stack || ex);
+});
 ```
-See for example, [test-utils.js](https://github.com/google/traceur-compiler/blob/57e274ce9edb3cd92d4a716e2ceaf014b972dea5/test/test-utils.js#L121)
-
+Our `System` is primarily used to test the our compiler. A production ready `System` is available in [systemjs](https://github.com/systemjs/systemjs).
 ## Numeric Literals
 
 ### Examples
