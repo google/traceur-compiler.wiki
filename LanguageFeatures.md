@@ -325,26 +325,28 @@ These modules can be loaded in several ways. We'll just show a couple of ways to
 
 In a Web page you can use `script` tags with `type="module"`:
 ```html
+<script src="../bin/BrowserSystem.js"></script>
+<script>
+System.loadScriptTypeModule();
+</script>
 <script type="module" src="ProfileView.js"></script>
-```
-and the `WebPageTranscoder`:
-```javascript
- new traceur.WebPageTranscoder(document.location.href).run(function() {
-    // things you want to do with the modules.
-  });
 ```
 See for example, [async.html](https://github.com/google/traceur-compiler/blob/master/demo/async.html).
 
-To load modules dynamically, use `System.import`.  First build the compiler with `make`, then
+To load modules dynamically, use `System.import`:
 ```javascript
-<script src="../bin/traceur.js"></script>
 <script src="../bin/BrowserSystem.js"></script>
 ...
+<script>
 System.import('./repl-module.js').catch(function(ex) {
   console.error('Internal Error ', ex.stack || ex);
 });
+</script>
 ```
+See for example [repl.html](https://github.com/google/traceur-compiler/blob/master/demo/repl.html).
+
 Our `System` is primarily used to test the our compiler. A production ready `System` is available in [systemjs](https://github.com/systemjs/systemjs).
+
 ## Numeric Literals
 
 ### Examples
