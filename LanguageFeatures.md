@@ -30,8 +30,8 @@ And these are only experimental and need to be turned on manually:
 
 * [Proper Tail Calls](LanguageFeatures#proper-tail-calls-experimental) (ES6, but performance)
 * [Symbols](LanguageFeatures#symbols-experimental) (ES6, but performance?)
-* [Async Functions](LanguageFeatures#async-functions-experimental) (ES7)
-* [Async Generators](LanguageFeatures#async-generators-experimental) (ES7)
+* [Async Functions](LanguageFeatures#async-functions-experimental) (ES8)
+* [Async Generators](LanguageFeatures#async-generators-experimental) (ES8)
 * [Types](LanguageFeatures#types-experimental) (Not part of ES)
 * [Annotations](LanguageFeatures#annotations-experimental) (Not part of ES)
 
